@@ -19,7 +19,7 @@
       --gold: #eab308;
       --gold-light: #fde047;
       --gold-champagne: #f5d08a;
-      --border-gold: rgba(245, 208, 138, 0.28);
+      --border-gold: rgba(245, 208, 138, 0.32);
       --text-main: #f8fafc;
       --text-muted: #b4a9c9;
     }
@@ -30,7 +30,7 @@
       background-color: var(--bg-obsidian);
       background-image:
         radial-gradient(circle at 18% 15%, rgba(109, 40, 217, 0.25) 0%, transparent 42%),
-        radial-gradient(circle at 82% 28%, rgba(234, 179, 8, 0.12) 0%, transparent 38%),
+        radial-gradient(circle at 82% 28%, rgba(234, 179, 8, 0.14) 0%, transparent 38%),
         radial-gradient(circle at 50% 85%, rgba(88, 28, 135, 0.22) 0%, transparent 50%);
       color: var(--text-main);
       min-height: 100vh;
@@ -44,6 +44,71 @@
       pointer-events: none; z-index: 0;
     }
 
+    /* شاشة الترحيب وتسجيل الدخول / الزائر (مثل شاشة البداية وإنشاء الحساب في الصورة) */
+    .auth-overlay {
+      position: fixed; inset: 0; z-index: 100;
+      background: rgba(5, 3, 12, 0.94);
+      backdrop-filter: blur(18px);
+      display: flex; align-items: center; justify-content: center;
+      padding: 18px;
+    }
+
+    .auth-card {
+      width: 100%; max-width: 440px;
+      background: linear-gradient(165deg, #1a1033 0%, #0b0618 100%);
+      border: 1.5px solid var(--gold-champagne);
+      border-radius: 26px;
+      padding: 28px 24px;
+      text-align: center;
+      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.85), 0 0 35px rgba(109, 40, 217, 0.35);
+      animation: fadeIn 0.4s ease;
+    }
+
+    .auth-avatar {
+      width: 96px; height: 96px; border-radius: 50%;
+      margin: 0 auto 12px;
+      border: 2px solid var(--gold-champagne);
+      overflow: hidden;
+      box-shadow: 0 0 24px rgba(245, 208, 138, 0.4);
+    }
+
+    .auth-avatar img { width: 100%; height: 100%; object-fit: cover; }
+
+    .auth-tabs {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 8px;
+      background: rgba(255, 255, 255, 0.05);
+      padding: 5px; border-radius: 14px; margin: 16px 0;
+    }
+
+    .auth-tab {
+      background: transparent; border: none; color: var(--text-muted);
+      padding: 9px; border-radius: 10px; font-weight: 800; font-size: 0.92rem; cursor: pointer;
+    }
+
+    .auth-tab.active {
+      background: linear-gradient(135deg, #f5d08a, #d49b35);
+      color: #090514;
+    }
+
+    .auth-fields { display: flex; flex-direction: column; gap: 10px; text-align: right; }
+
+    .saved-accounts-list {
+      margin-top: 14px; padding-top: 12px;
+      border-top: 1px solid rgba(245, 208, 138, 0.2);
+      text-align: right;
+    }
+
+    .saved-acc-chip {
+      display: flex; justify-content: space-between; align-items: center;
+      background: rgba(109, 40, 217, 0.22);
+      border: 1px solid var(--border-gold);
+      padding: 8px 12px; border-radius: 12px; margin-top: 6px;
+      cursor: pointer; font-size: 0.88rem; color: var(--gold-champagne);
+    }
+
+    .saved-acc-chip:hover { background: rgba(245, 208, 138, 0.16); }
+
+    /* الشريط العلوي */
     .topbar {
       position: sticky; top: 0; z-index: 50;
       background: rgba(10, 7, 20, 0.9);
@@ -83,32 +148,32 @@
 
     .user-pill {
       display: flex; align-items: center; gap: 8px;
-      background: rgba(245, 208, 138, 0.1);
+      background: rgba(245, 208, 138, 0.12);
       border: 1px solid var(--border-gold);
-      padding: 5px 12px; border-radius: 999px;
-      font-size: 0.85rem; color: var(--gold-champagne); cursor: pointer;
+      padding: 6px 14px; border-radius: 999px;
+      font-size: 0.86rem; color: var(--gold-champagne); cursor: pointer; font-weight: 700;
     }
 
     .dashboard-layout {
       position: relative; z-index: 2;
       max-width: 1380px; margin: 0 auto; padding: 20px 16px 60px;
-      display: grid; grid-template-columns: 1fr 350px; gap: 20px; align-items: start;
+      display: grid; grid-template-columns: 1fr 370px; gap: 20px; align-items: start;
     }
 
-    @media (max-width: 1024px) { .dashboard-layout { grid-template-columns: 1fr; } }
+    @media (max-width: 1050px) { .dashboard-layout { grid-template-columns: 1fr; } }
 
     .hero-card {
       position: relative; border-radius: 24px; overflow: hidden;
       border: 1px solid var(--border-gold);
       background: linear-gradient(115deg, #0b0718 0%, #1d1138 48%, #2e1554 100%);
-      min-height: 290px;
-      display: grid; grid-template-columns: 1.15fr 0.85fr; align-items: center;
+      min-height: 295px;
+      display: grid; grid-template-columns: 1.1fr 0.9fr; align-items: center;
       margin-bottom: 22px; box-shadow: 0 22px 50px rgba(0, 0, 0, 0.65);
     }
 
     @media (max-width: 700px) { .hero-card { grid-template-columns: 1fr; text-align: center; } }
 
-    .hero-content { padding: 32px 28px; z-index: 2; }
+    .hero-content { padding: 30px 26px; z-index: 2; }
 
     .hero-tag {
       display: inline-flex; align-items: center; gap: 6px;
@@ -118,7 +183,7 @@
     }
 
     .hero-content h1 {
-      font-size: clamp(1.85rem, 3.4vw, 2.65rem); font-weight: 900;
+      font-size: clamp(1.85rem, 3.4vw, 2.6rem); font-weight: 900;
       background: linear-gradient(to left, #fff, var(--gold-champagne), #e6b85c);
       -webkit-background-clip: text; -webkit-text-fill-color: transparent;
       margin-bottom: 10px; line-height: 1.25;
@@ -128,8 +193,8 @@
 
     .gold-btn {
       background: linear-gradient(135deg, #f5d08a 0%, #d49b35 100%);
-      color: #090514; border: none; padding: 11px 26px; border-radius: 12px;
-      font-size: 0.98rem; font-weight: 800; cursor: pointer; transition: all 0.25s;
+      color: #090514; border: none; padding: 11px 24px; border-radius: 12px;
+      font-size: 0.96rem; font-weight: 800; cursor: pointer; transition: all 0.25s;
       box-shadow: 0 6px 20px rgba(212, 155, 53, 0.35);
       display: inline-flex; align-items: center; gap: 8px;
     }
@@ -138,21 +203,21 @@
 
     .outline-gold-btn {
       background: rgba(245, 208, 138, 0.08); color: var(--gold-champagne);
-      border: 1px solid var(--border-gold); padding: 9px 18px; border-radius: 11px;
-      font-size: 0.9rem; font-weight: 700; cursor: pointer; transition: all 0.25s; width: 100%;
+      border: 1px solid var(--border-gold); padding: 9px 16px; border-radius: 11px;
+      font-size: 0.88rem; font-weight: 700; cursor: pointer; transition: all 0.25s; width: 100%;
     }
 
     .outline-gold-btn:hover { background: linear-gradient(135deg, #f5d08a, #d49b35); color: #090514; }
 
     .hero-visual {
-      position: relative; height: 100%; min-height: 270px;
+      position: relative; height: 100%; min-height: 280px;
       display: flex; align-items: center; justify-content: center; overflow: hidden;
     }
 
     .hero-visual img {
       width: 100%; height: 100%; object-fit: cover;
-      mask-image: linear-gradient(to right, black 75%, transparent 100%);
-      -webkit-mask-image: linear-gradient(to right, black 75%, transparent 100%);
+      mask-image: linear-gradient(to right, black 78%, transparent 100%);
+      -webkit-mask-image: linear-gradient(to right, black 78%, transparent 100%);
     }
 
     .services-grid {
@@ -175,7 +240,7 @@
     }
 
     .service-art {
-      height: 138px; position: relative; overflow: hidden;
+      height: 140px; position: relative; overflow: hidden;
       border-bottom: 1px solid rgba(245, 208, 138, 0.15);
     }
 
@@ -197,6 +262,7 @@
       display: flex; justify-content: space-between; align-items: center;
       margin-bottom: 18px; padding-bottom: 12px;
       border-bottom: 1px solid rgba(245, 208, 138, 0.16);
+      flex-wrap: wrap; gap: 8px;
     }
 
     .section-header h2 { font-size: 1.35rem; font-weight: 800; color: var(--gold-champagne); }
@@ -213,7 +279,9 @@
       border-radius: 16px; padding: 15px 10px; text-align: center; cursor: pointer; transition: all 0.25s;
     }
 
-    .z-item:hover { background: rgba(109, 40, 217, 0.25); border-color: var(--gold-champagne); transform: translateY(-3px); }
+    .z-item:hover, .z-item.my-sign {
+      background: rgba(109, 40, 217, 0.28); border-color: var(--gold-champagne); transform: translateY(-3px);
+    }
     .z-item span { font-size: 2rem; display: block; margin-bottom: 5px; }
     .z-item strong { color: var(--gold-champagne); font-size: 0.96rem; display: block; }
     .z-item small { color: var(--text-muted); font-size: 0.74rem; }
@@ -247,9 +315,9 @@
     .form-box { max-width: 520px; margin: 0 auto; display: flex; flex-direction: column; gap: 12px; }
 
     .mystic-input {
-      width: 100%; background: rgba(7, 5, 15, 0.85);
+      width: 100%; background: rgba(7, 5, 15, 0.88);
       border: 1px solid var(--border-gold); color: var(--text-main);
-      padding: 12px 15px; border-radius: 12px; font-size: 0.96rem; outline: none;
+      padding: 11px 14px; border-radius: 12px; font-size: 0.95rem; outline: none;
     }
 
     .mystic-input:focus { border-color: var(--gold-champagne); box-shadow: 0 0 0 3px rgba(245, 208, 138, 0.14); }
@@ -319,33 +387,51 @@
     .plus-list li { font-size: 0.88rem; color: var(--text-muted); margin-bottom: 8px; display: flex; align-items: center; gap: 8px; }
     .plus-list li::before { content: "✓"; color: var(--gold-champagne); font-weight: 900; }
 
+    /* نافذة محادثة ميرو الذكية ذات الذاكرة الممتدة */
     .chat-sidebar {
       background: linear-gradient(180deg, #160e2c 0%, #0a0617 100%);
       border: 1px solid var(--border-gold); border-radius: 22px; overflow: hidden;
-      display: flex; flex-direction: column; height: 640px;
+      display: flex; flex-direction: column; height: 670px;
       position: sticky; top: 76px; box-shadow: 0 20px 45px rgba(0, 0, 0, 0.6);
     }
 
     .chat-header {
-      background: rgba(245, 208, 138, 0.07); padding: 14px 16px;
+      background: rgba(245, 208, 138, 0.08); padding: 12px 14px;
       border-bottom: 1px solid var(--border-gold);
-      display: flex; align-items: center; gap: 12px;
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
     }
 
     .chat-avatar {
       width: 44px; height: 44px; border-radius: 50%;
-      border: 1.5px solid var(--gold-champagne); overflow: hidden;
+      border: 1.5px solid var(--gold-champagne); overflow: hidden; flex-shrink: 0;
     }
 
     .chat-avatar img { width: 100%; height: 100%; object-fit: cover; }
 
-    .chat-messages { flex: 1; padding: 16px; overflow-y: auto; display: flex; flex-direction: column; gap: 12px; }
+    .mini-reset-btn {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(245, 208, 138, 0.25);
+      color: var(--text-muted);
+      padding: 4px 9px; border-radius: 8px; font-size: 0.74rem; cursor: pointer;
+    }
 
-    .msg { max-width: 86%; padding: 11px 14px; border-radius: 16px; font-size: 0.92rem; line-height: 1.65; white-space: pre-line; }
+    .mini-reset-btn:hover { color: var(--gold-champagne); border-color: var(--gold-champagne); }
+
+    .memory-ribbon {
+      background: rgba(109, 40, 217, 0.2);
+      border-bottom: 1px solid rgba(245, 208, 138, 0.14);
+      padding: 6px 12px;
+      font-size: 0.76rem; color: var(--gold-champagne);
+      display: flex; justify-content: space-between; align-items: center;
+    }
+
+    .chat-messages { flex: 1; padding: 14px; overflow-y: auto; display: flex; flex-direction: column; gap: 11px; }
+
+    .msg { max-width: 88%; padding: 11px 14px; border-radius: 16px; font-size: 0.92rem; line-height: 1.7; white-space: pre-line; }
 
     .msg-miro {
-      align-self: flex-start; background: rgba(109, 40, 217, 0.24);
-      border: 1px solid rgba(168, 85, 247, 0.35); color: #f3e8ff; border-bottom-right-radius: 4px;
+      align-self: flex-start; background: rgba(109, 40, 217, 0.26);
+      border: 1px solid rgba(168, 85, 247, 0.38); color: #f3e8ff; border-bottom-right-radius: 4px;
     }
 
     .msg-user {
@@ -355,7 +441,7 @@
 
     .chat-input-bar {
       padding: 12px; border-top: 1px solid var(--border-gold);
-      display: flex; gap: 8px; background: rgba(7, 5, 15, 0.9);
+      display: flex; gap: 8px; background: rgba(7, 5, 15, 0.92);
     }
 
     .chat-input-bar input {
@@ -382,6 +468,41 @@
 <body>
   <canvas id="cosmicDust"></canvas>
 
+  <!-- بوابة الدخول: حساب شخصي أو الدخول كزائر -->
+  <div class="auth-overlay" id="authModal">
+    <div class="auth-card">
+      <div class="auth-avatar"><img src="miro-hero.jpg" alt="ميرو" /></div>
+      <h2 style="color: var(--gold-champagne); font-size: 1.45rem; margin-bottom: 4px;">مرحباً بك في عالم ميرو 🌙</h2>
+      <p style="color: var(--text-muted); font-size: 0.88rem;">أنشئ ملفك الشخصي ليحفظ ميرو برجك وقراءاتك وذاكرة حواراتك، أو ادخل كزائر سريع.</p>
+
+      <div class="auth-tabs">
+        <button class="auth-tab active" id="tabRegister" onclick="switchAuthMode('account')">✨ حساب شخصي</button>
+        <button class="auth-tab" id="tabGuest" onclick="switchAuthMode('guest')">👤 دخول كزائر</button>
+      </div>
+
+      <div id="accountForm" class="auth-fields">
+        <input type="text" id="regName" class="mystic-input" placeholder="الاسم الكامل أو اللقب (مطلوب)..." />
+        <input type="date" id="regBirth" class="mystic-input" title="تاريخ الميلاد لتحديد برجك تلقائياً" />
+        <select id="regZodiac" class="mystic-input">
+          <option value="">اختر برجك (أو سيُحدد من تاريخ الميلاد)...</option>
+        </select>
+        <input type="text" id="regCity" class="mystic-input" placeholder="المدينة / مكان الميلاد (اختياري)..." />
+        <button class="gold-btn" style="width:100%; justify-content:center; margin-top:4px;" onclick="saveUserAccount()">حفظ الحساب وبدء الرحلة ✨</button>
+      </div>
+
+      <div id="guestForm" class="auth-fields" style="display:none; text-align:center;">
+        <p style="color: var(--text-muted); font-size: 0.88rem; margin: 10px 0;">يمكنك تصفح الأبراج والتاروت ومحادثة ميرو فوراً كزائر، أو الترقية لحساب شخصي في أي وقت.</p>
+        <button class="gold-btn" style="width:100%; justify-content:center;" onclick="enterAsGuest()">متابعة كزائر الآن 🌙</button>
+      </div>
+
+      <div class="saved-accounts-list" id="savedAccountsArea" style="display:none;">
+        <div style="font-size: 0.82rem; color: var(--text-muted); margin-bottom: 4px;">الحسابات المحفوظة على هذا الجهاز:</div>
+        <div id="savedAccountsContainer"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- الشريط العلوي -->
   <header class="topbar">
     <a href="#" class="brand-logo" onclick="switchSection('sec-zodiac')">
       <div class="moon-emblem">🌙</div>
@@ -400,30 +521,35 @@
       <button class="top-link" onclick="switchSection('sec-love', this)">الحب والتوافق</button>
     </nav>
 
-    <div class="user-pill" onclick="setVisitorName()">
-      <span>✨</span>
-      <span id="visitorGreeting">مرحباً بك يا ضيف ميرو</span>
+    <div class="user-pill" onclick="openAccountSwitcher()" title="إدارة الحساب الشخصي أو التبديل">
+      <span>👤</span>
+      <span id="activeUserLabel">حسابي</span>
     </div>
   </header>
 
   <main class="dashboard-layout">
     <div>
+      <!-- البانر الرئيسي -->
       <section class="hero-card">
         <div class="hero-content">
           <div class="hero-tag">🌙 أنا ميرو .. مزيج من الحدس والمعرفة</div>
-          <h1>مرحباً بك في عالم ميرو</h1>
+          <h1 id="heroWelcomeTitle">مرحباً بك في عالم ميرو</h1>
           <p>هنا تلتقي النجوم .. والتاروت .. والطاقة .. معك. أحمل لك رسائل الكون بلغة يفهمها قلبك وبروح عراقية دافئة.</p>
-          <button class="gold-btn" onclick="switchSection('sec-tarot')">✨ ابدأ رحلتك الآن</button>
+          <div style="display:flex; gap:10px; flex-wrap:wrap;">
+            <button class="gold-btn" onclick="switchSection('sec-tarot')">✨ ابدأ رحلتك الآن</button>
+            <button class="outline-gold-btn" style="width:auto;" id="myZodiacQuickBtn" onclick="readMyProfileZodiac()">♈ توقعات برجي اليوم</button>
+          </div>
         </div>
 
         <div class="hero-visual">
-          <img src="miro-hero.svg" alt="ميرو" />
+          <img src="miro-hero.jpg" alt="ميرو" />
         </div>
       </section>
 
+      <!-- البطاقات الخمس الرئيسية -->
       <section class="services-grid">
         <div class="service-card" onclick="switchSection('sec-zodiac')">
-          <div class="service-art"><img src="zodiac.svg" alt="الأبراج" /></div>
+          <div class="service-art"><img src="zodiac.jpg" alt="الأبراج" /></div>
           <div class="service-body">
             <h3>الأبراج</h3>
             <p>اكتشف ما تخبئه لك النجوم اليوم</p>
@@ -432,7 +558,7 @@
         </div>
 
         <div class="service-card" onclick="switchSection('sec-tarot')">
-          <div class="service-art"><img src="tarot.svg" alt="التاروت" /></div>
+          <div class="service-art"><img src="tarot.jpg" alt="التاروت" /></div>
           <div class="service-body">
             <h3>التاروت</h3>
             <p>رسائل من عالم الروح والحدس</p>
@@ -441,7 +567,7 @@
         </div>
 
         <div class="service-card" onclick="switchSection('sec-palm')">
-          <div class="service-art"><img src="palm.svg" alt="قراءة الكف" /></div>
+          <div class="service-art"><img src="palm.jpg" alt="قراءة الكف" /></div>
           <div class="service-body">
             <h3>قراءة الكف</h3>
             <p>اكتشف خبايا شخصيتك ومسارك</p>
@@ -450,7 +576,7 @@
         </div>
 
         <div class="service-card" onclick="switchSection('sec-coffee')">
-          <div class="service-art"><img src="coffee.svg" alt="قراءة الفنجان" /></div>
+          <div class="service-art"><img src="coffee.jpg" alt="قراءة الفنجان" /></div>
           <div class="service-body">
             <h3>قراءة الفنجان</h3>
             <p>تفاصيل صغيرة .. تكشف الكثير</p>
@@ -459,7 +585,7 @@
         </div>
 
         <div class="service-card" onclick="switchSection('sec-mirror')">
-          <div class="service-art"><img src="mirror.svg" alt="مرآة ميرو" /></div>
+          <div class="service-art"><img src="mirror.jpg" alt="مرآة ميرو" /></div>
           <div class="service-body">
             <h3>مرآة ميرو</h3>
             <p>اكتشف ذاتك بعمق وصفاء</p>
@@ -468,6 +594,7 @@
         </div>
       </section>
 
+      <!-- مساحة العمل -->
       <section class="workspace-box">
         <div id="sec-zodiac" class="tab-view active">
           <div class="section-header">
@@ -576,20 +703,12 @@
         </div>
       </section>
 
+      <!-- الصف السفلي -->
       <section class="bottom-widgets">
         <div class="widget-panel">
-          <h4><span>أحدث القراءات</span> <small style="color:var(--text-muted); font-size:0.78rem;">تحديث اليوم</small></h4>
-          <div class="price-row">
-            <span>🃏 قراءة تاروت شاملة</span>
-            <button class="free-badge" style="background:none; cursor:pointer;" onclick="switchSection('sec-tarot')">تفاصيل</button>
-          </div>
-          <div class="price-row">
-            <span>☕ قراءة الفنجان</span>
-            <button class="free-badge" style="background:none; cursor:pointer;" onclick="switchSection('sec-coffee')">تفاصيل</button>
-          </div>
-          <div class="price-row">
-            <span>✋ قراءة الكف</span>
-            <button class="free-badge" style="background:none; cursor:pointer;" onclick="switchSection('sec-palm')">تفاصيل</button>
+          <h4><span>سجل قراءاتك المحفوظة</span> <small style="color:var(--text-muted); font-size:0.78rem;" id="savedReadingsCount">0 قراءة</small></h4>
+          <div id="userHistoryList">
+            <div class="price-row"><span style="color:var(--text-muted);">لم تقم بأي قراءة بعد اليوم</span></div>
           </div>
         </div>
 
@@ -616,8 +735,8 @@
         <div class="widget-panel" style="background: radial-gradient(circle at top right, #2e1065, #0b0717);">
           <h4><span>👑 ميرو بلس</span></h4>
           <ul class="plus-list">
-            <li>قراءات إضافية بلا حدود</li>
-            <li>محادثات أعمق مع ميرو</li>
+            <li>ذاكرة دائمة لحسابك وقراءاتك</li>
+            <li>محادثات عميقة ومخصصة مع ميرو</li>
             <li>ميزات خاصة في مرآة ميرو</li>
             <li>أولوية في القراءة الشاملة</li>
           </ul>
@@ -626,22 +745,28 @@
       </section>
     </div>
 
+    <!-- العمود الجانبي: محادثة ميرو الذكية ذات الذاكرة الممتدة -->
     <aside class="chat-sidebar">
       <div class="chat-header">
-        <div class="chat-avatar"><img src="miro-hero.svg" alt="ميرو" /></div>
-        <div>
-          <div style="font-weight: 800; color: var(--gold-champagne); font-size: 1rem;">محادثة ميرو</div>
-          <div style="font-size: 0.78rem; color: #4ade80;">● متصل الآن</div>
+        <div style="display:flex; align-items:center; gap:10px;">
+          <div class="chat-avatar"><img src="miro-hero.jpg" alt="ميرو" /></div>
+          <div>
+            <div style="font-weight: 800; color: var(--gold-champagne); font-size: 0.98rem;">محادثة ميرو الذكية</div>
+            <div style="font-size: 0.75rem; color: #4ade80;">● ذاكرة نشطة ومتصلة</div>
+          </div>
         </div>
+        <button class="mini-reset-btn" onclick="clearCurrentChatMemory()" title="بدء محادثة جديدة">مسح الدردشة</button>
       </div>
 
-      <div class="chat-messages" id="chatMessages">
-        <div class="msg msg-miro">أهلاً بك يا غالي 🌙
-أنا ميرو. هل ترغب في معرفة ما تحمله لك النجوم اليوم؟ اسألني أي شيء يدور ببالك!</div>
+      <div class="memory-ribbon">
+        <span id="memoryStatusText">🧠 الذاكرة: وضع الزائر</span>
+        <span id="memoryMsgCount">0 رسالة</span>
       </div>
+
+      <div class="chat-messages" id="chatMessages"></div>
 
       <div class="chat-input-bar">
-        <input type="text" id="chatInput" placeholder="اكتب رسالتك هنا ..." onkeydown="if(event.key==='Enter') sendChat()" />
+        <input type="text" id="chatInput" placeholder="احجي ويه ميرو بكل صراحة..." onkeydown="if(event.key==='Enter') sendChat()" />
         <button class="send-circle" onclick="sendChat()">➤</button>
       </div>
     </aside>
@@ -653,6 +778,7 @@
 
   <script>
     const GEMINI_URL = "https://miro.omar-alkaissi85.workers.dev";
+    const STORAGE_KEY = "miro_profiles_v2";
 
     const ZODIACS = [
       { name: "برج الحمل", dates: "21 آذار - 19 نيسان", icon: "♈" },
@@ -669,12 +795,236 @@
       { name: "برج الحوت", dates: "19 شباط - 20 آذار", icon: "♓" }
     ];
 
-    const SYSTEM_PROMPT = `أنت "ميرو"، شخصية غامضة، دافئة، حكيمة، تتحدث بلغة عربية شاعرية ممزوجة بروح عراقية محببة ("أنا ميرو .. مزيج من الحدس والمعرفة، أحمل لك رسائل الكون بلغة تفهمها قلبك").
-اجعل إجاباتك منظمة، مشوقة، إيجابية، وتبعث الأمل والطمأنينة.`;
+    // عقل ميرو العميق والذكي
+    const DEEP_MIRO_PERSONA = `أنت "ميرو"، مستشار روحي وفلكي ونفسي حاد الذكاء، غامض ودافئ، تتحدث بلغة عربية شاعرية ممزوجة بلهجة عراقية بغدادية محببة ومهذبة.
+قواعدك الذهبية في المحادثة:
+1. إياك أن تعطي ردوداً سطحية أو مجاملات آلية مكررة مثل "تفاءل بالخير القادم" وحدها. حلل كلام المستخدم بعمق، اقرأ ما بين السطور، وافهم مشاعره الحقيقية (قلق، حيرة، شوق، طموح).
+2. استخدم ذاكرتك الكاملة عن المستخدم (اسمه، برجه، مدينته، قراءاته السابقة، وما قاله في الرسائل السابقة) لتربط خيوط قصته ببعضها وتفاجئه بمدى فهمك له.
+3. قدّم له بصيرة نفسية وفلكية دقيقة، ونصيحة عملية ملموسة، واختم ردك أحياناً بسؤال ذكي يفتح له باب البوح أكثر.`;
 
-    let visitorName = "";
+    let store = {
+      activeId: "guest",
+      profiles: {
+        guest: {
+          id: "guest",
+          isGuest: true,
+          name: "زائر ميرو",
+          zodiac: "",
+          city: "",
+          summaryMemory: "",
+          chatHistory: [],
+          readings: []
+        }
+      }
+    };
+
     const uploadedImages = { palm: null, coffee: null };
 
+    function loadStore() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (parsed && parsed.profiles) store = parsed;
+        }
+      } catch (e) {}
+    }
+
+    function saveStore() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(store));
+      } catch (e) {}
+    }
+
+    function getActiveProfile() {
+      return store.profiles[store.activeId] || store.profiles.guest;
+    }
+
+    // تحديد البرج تلقائياً من تاريخ الميلاد
+    function detectZodiacFromDate(dateStr) {
+      if (!dateStr) return "";
+      const d = new Date(dateStr);
+      const m = d.getMonth() + 1;
+      const day = d.getDate();
+      if ((m == 3 && day >= 21) || (m == 4 && day <= 19)) return "برج الحمل";
+      if ((m == 4 && day >= 20) || (m == 5 && day <= 20)) return "برج الثور";
+      if ((m == 5 && day >= 21) || (m == 6 && day <= 20)) return "برج الجوزاء";
+      if ((m == 6 && day >= 21) || (m == 7 && day <= 22)) return "برج السرطان";
+      if ((m == 7 && day >= 23) || (m == 8 && day <= 22)) return "برج الأسد";
+      if ((m == 8 && day >= 23) || (m == 9 && day <= 22)) return "برج العذراء";
+      if ((m == 9 && day >= 23) || (m == 10 && day <= 22)) return "برج الميزان";
+      if ((m == 10 && day >= 23) || (m == 11 && day <= 21)) return "برج العقرب";
+      if ((m == 11 && day >= 22) || (m == 12 && day <= 21)) return "برج القوس";
+      if ((m == 12 && day >= 22) || (m == 1 && day <= 19)) return "برج الجدي";
+      if ((m == 1 && day >= 20) || (m == 2 && day <= 18)) return "برج الدلو";
+      return "برج الحوت";
+    }
+
+    function switchAuthMode(mode) {
+      document.getElementById("tabRegister").classList.toggle("active", mode === "account");
+      document.getElementById("tabGuest").classList.toggle("active", mode === "guest");
+      document.getElementById("accountForm").style.display = mode === "account" ? "flex" : "none";
+      document.getElementById("guestForm").style.display = mode === "guest" ? "block" : "none";
+    }
+
+    function saveUserAccount() {
+      const name = document.getElementById("regName").value.trim();
+      if (!name) {
+        alert("يرجى كتابة اسمك أو لقبك لإنشاء الحساب!");
+        return;
+      }
+      const birth = document.getElementById("regBirth").value;
+      let zodiac = document.getElementById("regZodiac").value;
+      if (!zodiac && birth) zodiac = detectZodiacFromDate(birth);
+      const city = document.getElementById("regCity").value.trim();
+
+      const id = "user_" + Date.now();
+      store.profiles[id] = {
+        id,
+        isGuest: false,
+        name,
+        birth,
+        zodiac,
+        city,
+        summaryMemory: `المستخدم اسمه ${name}${zodiac ? "، برجه " + zodiac : ""}${city ? "، من " + city : ""}.`,
+        chatHistory: [],
+        readings: []
+      };
+      store.activeId = id;
+      saveStore();
+      document.getElementById("authModal").style.display = "none";
+      applyProfileToUI();
+    }
+
+    function enterAsGuest() {
+      store.activeId = "guest";
+      saveStore();
+      document.getElementById("authModal").style.display = "none";
+      applyProfileToUI();
+    }
+
+    function openAccountSwitcher() {
+      renderSavedAccounts();
+      document.getElementById("authModal").style.display = "flex";
+    }
+
+    function renderSavedAccounts() {
+      const list = Object.values(store.profiles).filter(p => !p.isGuest);
+      const area = document.getElementById("savedAccountsArea");
+      const container = document.getElementById("savedAccountsContainer");
+      if (list.length === 0) {
+        area.style.display = "none";
+        return;
+      }
+      area.style.display = "block";
+      container.innerHTML = list.map(p => `
+        <div class="saved-acc-chip" onclick="selectSavedAccount('${p.id}')">
+          <span>👤 <strong>${p.name}</strong> ${p.zodiac ? "• " + p.zodiac : ""}</span>
+          <span>دخول ↩</span>
+        </div>
+      `).join("");
+    }
+
+    function selectSavedAccount(id) {
+      if (store.profiles[id]) {
+        store.activeId = id;
+        saveStore();
+        document.getElementById("authModal").style.display = "none";
+        applyProfileToUI();
+      }
+    }
+
+    function applyProfileToUI() {
+      const p = getActiveProfile();
+      document.getElementById("activeUserLabel").textContent = p.isGuest ? "زائر (إنشاء حساب)" : `${p.name} ${p.zodiac ? "• " + p.zodiac : ""}`;
+      document.getElementById("heroWelcomeTitle").textContent = p.isGuest
+        ? "مرحباً بك في عالم ميرو"
+        : `أهلاً بعودتك يا ${p.name} 🌙`;
+
+      const quickBtn = document.getElementById("myZodiacQuickBtn");
+      if (p.zodiac) {
+        quickBtn.style.display = "inline-flex";
+        quickBtn.textContent = `♈ توقعات ${p.zodiac} اليوم`;
+      } else {
+        quickBtn.style.display = "none";
+      }
+
+      document.getElementById("memoryStatusText").textContent = p.isGuest
+        ? "🧠 ذاكرة الزائر (مؤقتة)"
+        : `🧠 ذاكرة دائمة: ${p.name}`;
+
+      buildZodiacs();
+      renderChatHistory();
+      renderSavedReadings();
+    }
+
+    function renderChatHistory() {
+      const p = getActiveProfile();
+      const box = document.getElementById("chatMessages");
+      box.innerHTML = "";
+
+      if (p.chatHistory.length === 0) {
+        const welcome = p.isGuest
+          ? "أهلاً بك يا غالي 🌙\nأنا ميرو. اسألني أي شيء يدور ببالك، وإذا تحب أحفظ ذكرياتنا وأسرارك أنشئ حسابك الشخصي من الأعلى!"
+          : `هلا والله بالغالي ${p.name} 🌙${p.zodiac ? " يا مولود " + p.zodiac : ""}\nذاكرتي محفوظة وياك من آخر مرة.. بشّرني شلون صارت أمورك؟`;
+        appendChatBubble("miro", welcome);
+      } else {
+        p.chatHistory.forEach(m => appendChatBubble(m.role, m.text));
+      }
+      document.getElementById("memoryMsgCount").textContent = `${p.chatHistory.length} رسالة`;
+    }
+
+    function appendChatBubble(role, text) {
+      const box = document.getElementById("chatMessages");
+      const div = document.createElement("div");
+      div.className = role === "user" ? "msg msg-user" : "msg msg-miro";
+      div.textContent = text;
+      box.appendChild(div);
+      box.scrollTop = box.scrollHeight;
+      return div;
+    }
+
+    function recordReadingInMemory(title, text) {
+      const p = getActiveProfile();
+      const date = new Date().toLocaleDateString("ar-IQ");
+      p.readings.unshift({ title, text, date });
+      if (p.readings.length > 15) p.readings.pop();
+      // حقن ملخص آخر قراءة في ذاكرة ميرو حتى يعرفها أثناء الدردشة
+      p.summaryMemory = `${p.summaryMemory}\n[آخر قراءة بتاريخ ${date}: ${title} -> ${text.slice(0, 180)}...]`.slice(-1200);
+      saveStore();
+      renderSavedReadings();
+    }
+
+    function renderSavedReadings() {
+      const p = getActiveProfile();
+      const listEl = document.getElementById("userHistoryList");
+      document.getElementById("savedReadingsCount").textContent = `${p.readings.length} قراءة`;
+      if (p.readings.length === 0) {
+        listEl.innerHTML = `<div class="price-row"><span style="color:var(--text-muted);">لا توجد قراءات محفوظة بعد</span></div>`;
+        return;
+      }
+      listEl.innerHTML = p.readings.slice(0, 4).map((r, idx) => `
+        <div class="price-row">
+          <span>${r.title} <small style="color:var(--text-muted)">(${r.date})</small></span>
+          <button class="free-badge" style="background:none; cursor:pointer;" onclick="viewOldReading(${idx})">عرض</button>
+        </div>
+      `).join("");
+    }
+
+    function viewOldReading(idx) {
+      const r = getActiveProfile().readings[idx];
+      if (r) showReading(r.title, r.text, false);
+    }
+
+    function clearCurrentChatMemory() {
+      if (!confirm("هل تريد مسح سجل المحادثة الحالية والبدء من جديد؟")) return;
+      const p = getActiveProfile();
+      p.chatHistory = [];
+      saveStore();
+      renderChatHistory();
+    }
+
+    // نجوم الخلفية
     function initCosmicDust() {
       const canvas = document.getElementById("cosmicDust");
       const ctx = canvas.getContext("2d");
@@ -707,22 +1057,26 @@
       loop();
     }
 
-    function setVisitorName() {
-      const name = prompt("ما هو اسمك ليرحب بك ميرو؟", visitorName || "");
-      if (name && name.trim()) {
-        visitorName = name.trim();
-        document.getElementById("visitorGreeting").textContent = `مرحباً بك يا ${visitorName}`;
-      }
-    }
-
     function buildZodiacs() {
+      const myZ = getActiveProfile().zodiac;
       document.getElementById("zodiacGrid").innerHTML = ZODIACS.map(z => `
-        <div class="z-item" onclick="readZodiac('${z.name}', '${z.icon}')">
+        <div class="z-item ${z.name === myZ ? 'my-sign' : ''}" onclick="readZodiac('${z.name}', '${z.icon}')">
           <span>${z.icon}</span>
-          <strong>${z.name}</strong>
+          <strong>${z.name} ${z.name === myZ ? '⭐' : ''}</strong>
           <small>${z.dates}</small>
         </div>
       `).join("");
+
+      const regZ = document.getElementById("regZodiac");
+      if (regZ.options.length <= 1) {
+        regZ.innerHTML += ZODIACS.map(z => `<option value="${z.name}">${z.icon} ${z.name}</option>`).join("");
+      }
+    }
+
+    function readMyProfileZodiac() {
+      const p = getActiveProfile();
+      const z = ZODIACS.find(item => item.name === p.zodiac);
+      if (z) readZodiac(z.name, z.icon);
     }
 
     function switchSection(id, btn = null) {
@@ -742,8 +1096,11 @@
       loader.style.display = "block";
       out.style.display = "none";
 
+      const p = getActiveProfile();
+      const userContext = `معلومات صاحب الحساب: الاسم=${p.name}، البرج=${p.zodiac || "غير محدد"}، المدينة=${p.city || "غير محددة"}.\nالذاكرة السابقة:\n${p.summaryMemory}`;
+
       try {
-        const parts = [{ text: `${SYSTEM_PROMPT}\n${visitorName ? "اسم الزائر: " + visitorName : ""}\n\n${prompt}` }];
+        const parts = [{ text: `${DEEP_MIRO_PERSONA}\n\n${userContext}\n\nالمطلوب الآن:\n${prompt}` }];
         if (imgObj) {
           parts.push({ inlineData: { mimeType: imgObj.mime, data: imgObj.data } });
         }
@@ -760,19 +1117,20 @@
       }
     }
 
-    function showReading(title, text) {
+    function showReading(title, text, saveToHistory = true) {
       document.getElementById("readingTitle").textContent = title;
       document.getElementById("readingText").textContent = text;
       const box = document.getElementById("readingOutput");
       box.style.display = "block";
       box.scrollIntoView({ behavior: "smooth", block: "nearest" });
+      if (saveToHistory) recordReadingInMemory(title, text);
     }
 
     async function readZodiac(name, icon) {
       try {
-        const text = await callGemini(`قدم توقعات اليوم لمواليد ${name} مقسمة إلى: التوقعات العامة، الجانب المهني والمالي، الجانب العاطفي، وماذا ينتظرك اليوم.`);
+        const text = await callGemini(`قدم توقعات اليوم لمواليد ${name} بعمق وذكاء، مقسمة إلى: الطاقة العامة، العمل والرزق، العاطفة، ونصيحة ميرو الخاصة.`);
         showReading(`${icon} برجك اليوم • ${name}`, text);
-      } catch (e) { showReading("⚠️ تنبيه", e.message); }
+      } catch (e) { showReading("⚠️ تنبيه", e.message, false); }
     }
 
     async function drawTarotCard(el, title, icon) {
@@ -780,9 +1138,9 @@
       el.classList.add("flipped");
       const q = document.getElementById("tarotQuestion").value.trim();
       try {
-        const text = await callGemini(`المستخدم سحب "${title}" ${q ? "وسؤاله هو: " + q : ""}. اكشف له رسالة البطاقة بأسلوب ميرو الساحر.`);
+        const text = await callGemini(`المستخدم سحب "${title}" ${q ? "وسؤاله هو: " + q : ""}. اكشف له رسالة البطاقة بعمق نفسي وروحي بأسلوب ميرو.`);
         showReading(`${icon} كشف التاروت • ${title}`, text);
-      } catch (e) { showReading("⚠️ تنبيه", e.message); }
+      } catch (e) { showReading("⚠️ تنبيه", e.message, false); }
     }
 
     function previewImage(event, previewId, key) {
@@ -807,62 +1165,90 @@
       try {
         const note = type === "coffee" ? document.getElementById("coffeeNote").value.trim() : "";
         const prompt = type === "palm"
-          ? "تأمل خطوط راحة اليد في الصورة المرفقة وقدم قراءة تحليلية إيجابية لشخصية صاحبها وطاقته القادمة."
-          : `تأمل رموز فنجان القهوة في الصورة المرفقة وفسّرها بأسلوب ميرو ${note ? "مع التركيز على: " + note : ""}.`;
+          ? "تأمل خطوط راحة اليد في الصورة المرفقة وقدم قراءة تحليلية عميقة لشخصية صاحبها وطاقته القادمة."
+          : `تأمل رموز فنجان القهوة في الصورة المرفقة وفسّرها بذكاء وعمق بأسلوب ميرو ${note ? "مع التركيز على: " + note : ""}.`;
         const text = await callGemini(prompt, img);
         showReading(type === "palm" ? "✋ قراءة الكف من ميرو" : "☕ قراءة الفنجان من ميرو", text);
-      } catch (e) { showReading("⚠️ تنبيه", e.message); }
+      } catch (e) { showReading("⚠️ تنبيه", e.message, false); }
     }
 
     async function askMirror(question) {
       try {
-        const text = await callGemini(`في قسم "مرآة ميرو"، أجب بعمق وروحانية عن: ${question}`);
+        const text = await callGemini(`في قسم "مرآة ميرو"، حلل نفسية المستخدم وأجب بعمق عن: ${question}`);
         showReading("🪞 انعكاس مرآة ميرو", text);
-      } catch (e) { showReading("⚠️ تنبيه", e.message); }
+      } catch (e) { showReading("⚠️ تنبيه", e.message, false); }
     }
 
     async function analyzeLove() {
-      const n1 = document.getElementById("loveName1").value.trim() || "الطرف الأول";
+      const n1 = document.getElementById("loveName1").value.trim() || getActiveProfile().name;
       const n2 = document.getElementById("loveName2").value.trim() || "الطرف الثاني";
       const type = document.getElementById("loveType").value;
       try {
-        const text = await callGemini(`قدم "${type}" بين ${n1} و ${n2} بأسلوب دافئ ومتفائل مع نصيحة لزيادة الانسجام.`);
+        const text = await callGemini(`قدم "${type}" بين ${n1} و ${n2} بتحليل نفسي وعاطفي عميق مع خطوات عملية لزيادة الانسجام.`);
         showReading(`💞 ${type} • ${n1} و ${n2}`, text);
-      } catch (e) { showReading("⚠️ تنبيه", e.message); }
+      } catch (e) { showReading("⚠️ تنبيه", e.message, false); }
     }
 
+    // المحادثة الذكية ذات الذاكرة الممتدة (30 رسالة + ملخص دائم)
     async function sendChat() {
       const input = document.getElementById("chatInput");
       const text = input.value.trim();
       if (!text) return;
       input.value = "";
 
-      const box = document.getElementById("chatMessages");
-      const userDiv = document.createElement("div");
-      userDiv.className = "msg msg-user";
-      userDiv.textContent = text;
-      box.appendChild(userDiv);
+      const p = getActiveProfile();
+      appendChatBubble("user", text);
+      p.chatHistory.push({ role: "user", text, ts: Date.now() });
 
-      const typingDiv = document.createElement("div");
-      typingDiv.className = "msg msg-miro";
-      typingDiv.textContent = "ميرو يقرأ طاقتك ويكتب الآن ... ✨";
-      box.appendChild(typingDiv);
-      box.scrollTop = box.scrollHeight;
+      // الاحتفاظ بآخر 30 رسالة كاملة، وضغط الأقدم في الذاكرة الدائمة
+      if (p.chatHistory.length > 30) {
+        const oldest = p.chatHistory.shift();
+        p.summaryMemory = `${p.summaryMemory}\n- ${oldest.role === "user" ? "قال المستخدم" : "رد ميرو"}: ${oldest.text.slice(0, 100)}`.slice(-1500);
+      }
+      saveStore();
+      document.getElementById("memoryMsgCount").textContent = `${p.chatHistory.length} رسالة`;
+
+      const typingDiv = appendChatBubble("miro", "ميرو يتأمل كلامك ويدقق بالتفاصيل ... ✨");
 
       try {
+        // بناء سياق الحوار الكامل لإرساله للنموذج
+        const conversationTranscript = p.chatHistory
+          .map(m => `${m.role === "user" ? p.name : "ميرو"}: ${m.text}`)
+          .join("\n");
+
+        const fullPrompt = `${DEEP_MIRO_PERSONA}
+
+بطاقة تعريف وذاكرة صاحب الحساب الدائمة:
+- الاسم: ${p.name}
+- نوع الدخول: ${p.isGuest ? "زائر" : "حساب شخصي دائم"}
+- البرج: ${p.zodiac || "غير محدد"}
+- المدينة: ${p.city || "غير محددة"}
+- سجل الذاكرة والقراءات السابقة:
+${p.summaryMemory || "لا توجد قراءات سابقة بعد."}
+
+سجل المحادثة المتصلة (آخر 30 رسالة):
+${conversationTranscript}
+
+أجب الآن بصفتك "ميرو" على آخر رسالة كتبها ${p.name} بذكاء حاد، عمق عاطفي ونفسي، وروح عراقية دافئة دون تكرار أو سطحية:`;
+
         const res = await fetch(GEMINI_URL, {
           method: "POST",
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({
-            contents: [{ parts: [{ text: `${SYSTEM_PROMPT}\n${visitorName ? "اسم المستخدم: " + visitorName : ""}\nرسالة المستخدم في المحادثة:\n${text}\n\nأجب بأسلوب محادثة قصيرة دافئة وساحرة (بحدود 70 كلمة).` }] }]
+            contents: [{ parts: [{ text: fullPrompt }] }]
           })
         });
         const data = await res.json();
-        typingDiv.textContent = data.candidates?.[0]?.content?.parts?.[0]?.text || "رسالتك وصلت لقلبي، تفاءل بالخير القادم 🌙";
+        const reply = data.candidates?.[0]?.content?.parts?.[0]?.text || "كلامك وصل لقلبي، احجيلي تفاصيل أكثر حتى أساعدك بوضوح 🌙";
+
+        typingDiv.textContent = reply;
+        p.chatHistory.push({ role: "miro", text: reply, ts: Date.now() });
+        saveStore();
+        document.getElementById("memoryMsgCount").textContent = `${p.chatHistory.length} رسالة`;
       } catch (e) {
-        typingDiv.textContent = "حدث انقطاع بسيط، أعد إرسال سؤالك يا غالي.";
+        typingDiv.textContent = "صار انقطاع بسيط بالاتصال، أعد إرسال رسالتك يا غالي.";
       }
-      box.scrollTop = box.scrollHeight;
+      document.getElementById("chatMessages").scrollTop = document.getElementById("chatMessages").scrollHeight;
     }
 
     function copyReading() {
@@ -878,8 +1264,20 @@
       window.open(`https://wa.me/?text=${encodeURIComponent(t + "\n\n" + b + "\n\nhttps://omaralkaissi85-png.github.io/miro/")}`, "_blank");
     }
 
+    // التشغيل عند الفتح
+    loadStore();
     initCosmicDust();
     buildZodiacs();
+    renderSavedAccounts();
+
+    // إذا كان للمستخدم حساب محفوظ مسبقاً، ادخل إليه مباشرة دون إزعاجه بنافذة التسجيل
+    const hasPersonalAccount = Object.values(store.profiles).some(p => !p.isGuest);
+    if (hasPersonalAccount && !getActiveProfile().isGuest) {
+      document.getElementById("authModal").style.display = "none";
+      applyProfileToUI();
+    } else {
+      applyProfileToUI();
+    }
   </script>
 </body>
 </html>

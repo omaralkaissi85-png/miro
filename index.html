@@ -3,1128 +3,883 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ميرو 2026 | قصر الفلك والتاروت وقراءة الفنجان</title>
-  <meta name="description" content="استكشف أسرار الفلك، اسحب بطاقات التاروت التفاعلية، واقرأ فنجانك بالذكاء الاصطناعي بأسلوب ميرو العراقي الساحر." />
+  <title>Miro ميرو | اكتشف عالمك الخفي</title>
+  <meta name="description" content="ميرو .. أكثر من مجرد تنبؤات .. إنها رحلة لاكتشاف ذاتك. الأبراج، التاروت، قراءة الفنجان، قراءة الكف، ومرآة ميرو." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Amiri:wght@700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Tajawal:wght@400;500;700;800;900&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg-deep: #05070f;
-      --bg-nebula: #0c1226;
-      --glass-bg: rgba(17, 24, 46, 0.62);
-      --glass-border: rgba(245, 194, 73, 0.28);
-      --gold-primary: #f5c249;
-      --gold-bright: #ffe082;
-      --gold-dark: #b47b12;
-      --royal-purple: #7c3aed;
-      --cosmic-cyan: #06b6d4;
-      --text-light: #f8fafc;
-      --text-dim: #94a3b8;
+      --bg-obsidian: #07050f;
+      --bg-velvet: #110b22;
+      --bg-card: #160f2b;
+      --bg-card-2: #1d1438;
+      --purple-glow: #6d28d9;
+      --purple-soft: #a855f7;
+      --gold: #eab308;
+      --gold-light: #fde047;
+      --gold-champagne: #f5d08a;
+      --border-gold: rgba(245, 208, 138, 0.28);
+      --text-main: #f8fafc;
+      --text-muted: #b4a9c9;
     }
 
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-      font-family: 'Cairo', sans-serif;
-    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Tajawal', sans-serif; }
 
     body {
-      background-color: var(--bg-deep);
-      color: var(--text-light);
+      background-color: var(--bg-obsidian);
+      background-image:
+        radial-gradient(circle at 18% 15%, rgba(109, 40, 217, 0.25) 0%, transparent 42%),
+        radial-gradient(circle at 82% 28%, rgba(234, 179, 8, 0.12) 0%, transparent 38%),
+        radial-gradient(circle at 50% 85%, rgba(88, 28, 135, 0.22) 0%, transparent 50%);
+      color: var(--text-main);
       min-height: 100vh;
       overflow-x: hidden;
-      position: relative;
     }
 
-    /* خلفية الكون التفاعلية */
-    #cosmosCanvas {
-      position: fixed;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      z-index: 0;
-      pointer-events: none;
+    .en-serif { font-family: 'Playfair Display', serif; letter-spacing: 1px; }
+
+    #cosmicDust {
+      position: fixed; inset: 0; width: 100%; height: 100%;
+      pointer-events: none; z-index: 0;
     }
 
-    .nebula-glow {
-      position: fixed;
-      width: 600px;
-      height: 600px;
-      border-radius: 50%;
-      filter: blur(130px);
-      opacity: 0.22;
-      z-index: 0;
-      pointer-events: none;
-      animation: drift 16s ease-in-out infinite alternate;
-    }
-
-    .glow-1 { top: -150px; right: -100px; background: var(--royal-purple); }
-    .glow-2 { bottom: -180px; left: -120px; background: var(--gold-dark); animation-delay: -6s; }
-
-    @keyframes drift {
-      0% { transform: translate(0, 0) scale(1); }
-      100% { transform: translate(40px, 30px) scale(1.12); }
-    }
-
-    .wrapper {
-      position: relative;
-      z-index: 2;
-      max-width: 1140px;
-      margin: 0 auto;
-      padding: 24px 18px 60px;
-    }
-
-    /* رأس الصفحة وشخصية ميرو */
-    .hero-banner {
-      background: linear-gradient(145deg, rgba(22, 31, 61, 0.78), rgba(10, 14, 30, 0.88));
-      backdrop-filter: blur(18px);
-      -webkit-backdrop-filter: blur(18px);
-      border: 1px solid var(--glass-border);
-      border-radius: 28px;
-      padding: 28px 24px;
-      margin-bottom: 28px;
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 24px;
-      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.1);
-    }
-
-    .hero-text {
-      flex: 1 1 520px;
-    }
-
-    .live-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      background: rgba(245, 194, 73, 0.12);
-      border: 1px solid rgba(245, 194, 73, 0.45);
-      color: var(--gold-bright);
-      padding: 5px 15px;
-      border-radius: 999px;
-      font-size: 0.86rem;
-      font-weight: 700;
-      margin-bottom: 12px;
-    }
-
-    .pulse-dot {
-      width: 8px;
-      height: 8px;
-      background: #22c55e;
-      border-radius: 50%;
-      box-shadow: 0 0 10px #22c55e;
-      animation: pulse 1.8s infinite;
-    }
-
-    @keyframes pulse {
-      0%, 100% { opacity: 1; transform: scale(1); }
-      50% { opacity: 0.4; transform: scale(1.3); }
-    }
-
-    .hero-text h1 {
-      font-family: 'Amiri', serif;
-      font-size: clamp(2.1rem, 4.5vw, 3.1rem);
-      line-height: 1.25;
-      background: linear-gradient(to left, #ffffff, var(--gold-bright), var(--gold-primary));
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      margin-bottom: 10px;
-    }
-
-    .hero-text p {
-      color: var(--text-dim);
-      font-size: 1.05rem;
-      line-height: 1.75;
-    }
-
-    /* أفاتار شخصية ميرو التفاعلي */
-    .miro-character-box {
-      flex: 0 0 auto;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      background: radial-gradient(circle, rgba(245, 194, 73, 0.18) 0%, transparent 72%);
-      padding: 12px 20px;
-      border-radius: 24px;
-      border: 1px dashed rgba(245, 194, 73, 0.35);
-      position: relative;
-    }
-
-    .miro-avatar-ring {
-      width: 118px;
-      height: 118px;
-      border-radius: 50%;
-      padding: 4px;
-      background: conic-gradient(from 0deg, var(--gold-primary), var(--royal-purple), var(--cosmic-cyan), var(--gold-primary));
-      animation: spinSlow 9s linear infinite;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-
-    @keyframes spinSlow {
-      to { transform: rotate(360deg); }
-    }
-
-    .miro-avatar-inner {
-      width: 100%;
-      height: 100%;
-      border-radius: 50%;
-      background: #0d1326;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 3.4rem;
-      animation: counterSpin 9s linear infinite;
-      user-select: none;
-    }
-
-    @keyframes counterSpin {
-      to { transform: rotate(-360deg); }
-    }
-
-    .miro-speech {
-      margin-top: 10px;
-      background: rgba(15, 23, 42, 0.9);
-      border: 1px solid var(--glass-border);
-      color: var(--gold-bright);
-      padding: 6px 14px;
-      border-radius: 12px;
-      font-size: 0.85rem;
-      font-weight: 700;
-      text-align: center;
-      max-width: 210px;
-    }
-
-    /* شريط التنقل الفخم */
-    .nav-dock {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
-      gap: 12px;
-      margin-bottom: 30px;
-    }
-
-    .nav-item {
-      background: var(--glass-bg);
-      backdrop-filter: blur(12px);
-      border: 1px solid var(--glass-border);
-      color: var(--text-light);
-      padding: 15px 14px;
-      border-radius: 18px;
-      font-size: 1rem;
-      font-weight: 800;
-      cursor: pointer;
-      transition: all 0.3s cubic-bezier(0.22, 1, 0.36, 1);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 10px;
-      position: relative;
-      overflow: hidden;
-    }
-
-    .nav-item:hover {
-      transform: translateY(-3px);
-      border-color: var(--gold-primary);
-      box-shadow: 0 10px 25px rgba(245, 194, 73, 0.18);
-    }
-
-    .nav-item.active {
-      background: linear-gradient(135deg, #f5c249 0%, #d97706 100%);
-      color: #070a14;
-      border-color: #fff3c4;
-      box-shadow: 0 10px 30px rgba(245, 194, 73, 0.38);
-    }
-
-    .tab-panel {
-      display: none;
-      animation: panelRise 0.45s cubic-bezier(0.16, 1, 0.3, 1);
-    }
-
-    .tab-panel.active {
-      display: block;
-    }
-
-    @keyframes panelRise {
-      from { opacity: 0; transform: translateY(16px) scale(0.98); }
-      to { opacity: 1; transform: translateY(0) scale(1); }
-    }
-
-    /* شبكة الأبراج الفاخرة */
-    .zodiac-showcase {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(165px, 1fr));
-      gap: 16px;
-    }
-
-    .z-card {
-      background: linear-gradient(160deg, rgba(23, 32, 62, 0.72), rgba(11, 16, 33, 0.85));
-      backdrop-filter: blur(12px);
-      border: 1px solid rgba(245, 194, 73, 0.22);
-      border-radius: 22px;
-      padding: 22px 14px;
-      text-align: center;
-      cursor: pointer;
-      transition: all 0.32s ease;
-      position: relative;
-      overflow: hidden;
-    }
-
-    .z-card::before {
-      content: "";
-      position: absolute;
-      inset: 0;
-      background: radial-gradient(circle at top, rgba(245, 194, 73, 0.22), transparent 70%);
-      opacity: 0;
-      transition: opacity 0.3s;
-    }
-
-    .z-card:hover {
-      transform: translateY(-6px) scale(1.02);
-      border-color: var(--gold-primary);
-      box-shadow: 0 14px 32px rgba(245, 194, 73, 0.22);
-    }
-
-    .z-card:hover::before {
-      opacity: 1;
-    }
-
-    .z-element {
-      position: absolute;
-      top: 10px;
-      left: 12px;
-      font-size: 0.72rem;
-      padding: 2px 8px;
-      border-radius: 99px;
-      background: rgba(255, 255, 255, 0.07);
-      color: var(--text-dim);
-    }
-
-    .z-symbol {
-      font-size: 2.6rem;
-      display: block;
-      margin-bottom: 8px;
-      filter: drop-shadow(0 4px 10px rgba(245, 194, 73, 0.35));
-    }
-
-    .z-title {
-      font-size: 1.12rem;
-      font-weight: 800;
-      color: var(--gold-bright);
-    }
-
-    .z-dates {
-      font-size: 0.8rem;
-      color: var(--text-dim);
-      margin-top: 4px;
-    }
-
-    /* البطاقات الزجاجية للأقسام */
-    .glass-card {
-      background: linear-gradient(155deg, rgba(20, 28, 54, 0.78), rgba(10, 14, 28, 0.9));
+    .topbar {
+      position: sticky; top: 0; z-index: 50;
+      background: rgba(10, 7, 20, 0.9);
       backdrop-filter: blur(16px);
-      border: 1px solid var(--glass-border);
-      border-radius: 26px;
-      padding: 32px 24px;
-      text-align: center;
-      box-shadow: 0 18px 45px rgba(0, 0, 0, 0.45);
+      border-bottom: 1px solid var(--border-gold);
+      padding: 10px 20px;
+      display: flex; align-items: center; justify-content: space-between; gap: 14px;
     }
 
-    .glass-card h2 {
-      font-family: 'Amiri', serif;
-      font-size: 1.85rem;
-      color: var(--gold-bright);
-      margin-bottom: 10px;
+    .brand-logo { display: flex; align-items: center; gap: 10px; text-decoration: none; }
+
+    .moon-emblem {
+      width: 40px; height: 40px; border-radius: 12px;
+      background: radial-gradient(circle at 30% 30%, #2e1065, #090514);
+      border: 1px solid var(--gold-champagne);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.35rem; box-shadow: 0 0 16px rgba(245, 208, 138, 0.3);
     }
 
-    .glass-card > p {
-      color: var(--text-dim);
-      max-width: 600px;
-      margin: 0 auto 22px;
+    .brand-title { display: flex; flex-direction: column; line-height: 1.1; }
+    .brand-title .en { font-family: 'Playfair Display', serif; font-size: 1.25rem; font-weight: 700; color: var(--gold-champagne); }
+    .brand-title .ar { font-size: 0.85rem; font-weight: 800; color: var(--text-main); }
+
+    .top-links { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+
+    .top-link {
+      background: transparent; border: 1px solid transparent;
+      color: var(--text-muted); padding: 7px 13px; border-radius: 10px;
+      font-size: 0.92rem; font-weight: 700; cursor: pointer; transition: all 0.25s;
     }
 
-    .form-stack {
-      max-width: 540px;
-      margin: 0 auto 22px;
-      display: flex;
-      flex-direction: column;
-      gap: 14px;
+    .top-link:hover, .top-link.active {
+      color: var(--gold-champagne);
+      background: rgba(245, 208, 138, 0.08);
+      border-color: var(--border-gold);
     }
 
-    .form-row {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 12px;
+    .user-pill {
+      display: flex; align-items: center; gap: 8px;
+      background: rgba(245, 208, 138, 0.1);
+      border: 1px solid var(--border-gold);
+      padding: 5px 12px; border-radius: 999px;
+      font-size: 0.85rem; color: var(--gold-champagne); cursor: pointer;
     }
 
-    @media (max-width: 560px) {
-      .form-row { grid-template-columns: 1fr; }
+    .dashboard-layout {
+      position: relative; z-index: 2;
+      max-width: 1380px; margin: 0 auto; padding: 20px 16px 60px;
+      display: grid; grid-template-columns: 1fr 350px; gap: 20px; align-items: start;
     }
 
-    .field-input {
-      width: 100%;
-      background: rgba(6, 10, 22, 0.85);
-      border: 1px solid rgba(245, 194, 73, 0.3);
-      color: var(--text-light);
-      padding: 13px 16px;
-      border-radius: 14px;
-      font-size: 1rem;
-      outline: none;
-      transition: border-color 0.25s, box-shadow 0.25s;
+    @media (max-width: 1024px) { .dashboard-layout { grid-template-columns: 1fr; } }
+
+    .hero-card {
+      position: relative; border-radius: 24px; overflow: hidden;
+      border: 1px solid var(--border-gold);
+      background: linear-gradient(115deg, #0b0718 0%, #1d1138 48%, #2e1554 100%);
+      min-height: 290px;
+      display: grid; grid-template-columns: 1.15fr 0.85fr; align-items: center;
+      margin-bottom: 22px; box-shadow: 0 22px 50px rgba(0, 0, 0, 0.65);
     }
 
-    .field-input:focus {
-      border-color: var(--gold-primary);
-      box-shadow: 0 0 0 3px rgba(245, 194, 73, 0.15);
+    @media (max-width: 700px) { .hero-card { grid-template-columns: 1fr; text-align: center; } }
+
+    .hero-content { padding: 32px 28px; z-index: 2; }
+
+    .hero-tag {
+      display: inline-flex; align-items: center; gap: 6px;
+      color: var(--gold-champagne); font-size: 0.88rem; font-weight: 700;
+      margin-bottom: 10px; background: rgba(245, 208, 138, 0.1);
+      padding: 4px 12px; border-radius: 99px; border: 1px solid var(--border-gold);
     }
 
-    .gold-cta {
-      background: linear-gradient(135deg, #ffe082 0%, #f5c249 45%, #d97706 100%);
-      color: #070a14;
-      border: none;
-      padding: 14px 32px;
-      border-radius: 15px;
-      font-size: 1.08rem;
-      font-weight: 900;
-      cursor: pointer;
-      transition: all 0.28s ease;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 10px;
-      box-shadow: 0 8px 25px rgba(245, 194, 73, 0.32);
+    .hero-content h1 {
+      font-size: clamp(1.85rem, 3.4vw, 2.65rem); font-weight: 900;
+      background: linear-gradient(to left, #fff, var(--gold-champagne), #e6b85c);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+      margin-bottom: 10px; line-height: 1.25;
     }
 
-    .gold-cta:hover {
-      transform: translateY(-3px) scale(1.02);
-      box-shadow: 0 12px 32px rgba(245, 194, 73, 0.5);
+    .hero-content p { color: var(--text-muted); font-size: 1.02rem; margin-bottom: 20px; max-width: 480px; }
+
+    .gold-btn {
+      background: linear-gradient(135deg, #f5d08a 0%, #d49b35 100%);
+      color: #090514; border: none; padding: 11px 26px; border-radius: 12px;
+      font-size: 0.98rem; font-weight: 800; cursor: pointer; transition: all 0.25s;
+      box-shadow: 0 6px 20px rgba(212, 155, 53, 0.35);
+      display: inline-flex; align-items: center; gap: 8px;
     }
 
-    /* بطاقات التاروت ثلاثية الأبعاد 3D */
-    .tarot-deck {
-      display: flex;
-      justify-content: center;
-      flex-wrap: wrap;
-      gap: 22px;
-      margin: 24px 0 10px;
-      perspective: 1000px;
+    .gold-btn:hover { transform: translateY(-2px); box-shadow: 0 10px 28px rgba(245, 208, 138, 0.5); }
+
+    .outline-gold-btn {
+      background: rgba(245, 208, 138, 0.08); color: var(--gold-champagne);
+      border: 1px solid var(--border-gold); padding: 9px 18px; border-radius: 11px;
+      font-size: 0.9rem; font-weight: 700; cursor: pointer; transition: all 0.25s; width: 100%;
     }
 
-    .tarot-3d {
-      width: 165px;
-      height: 245px;
-      cursor: pointer;
-      position: relative;
-      transform-style: preserve-3d;
-      transition: transform 0.7s cubic-bezier(0.34, 1.56, 0.64, 1);
+    .outline-gold-btn:hover { background: linear-gradient(135deg, #f5d08a, #d49b35); color: #090514; }
+
+    .hero-visual {
+      position: relative; height: 100%; min-height: 270px;
+      display: flex; align-items: center; justify-content: center; overflow: hidden;
     }
 
-    .tarot-3d:hover {
-      transform: translateY(-10px) rotateY(12deg);
+    .hero-visual img {
+      width: 100%; height: 100%; object-fit: cover;
+      mask-image: linear-gradient(to right, black 75%, transparent 100%);
+      -webkit-mask-image: linear-gradient(to right, black 75%, transparent 100%);
     }
 
-    .tarot-3d.flipped {
-      transform: rotateY(180deg);
+    .services-grid {
+      display: grid; grid-template-columns: repeat(5, 1fr); gap: 14px; margin-bottom: 24px;
     }
 
-    .tarot-face {
-      position: absolute;
-      inset: 0;
-      border-radius: 20px;
-      backface-visibility: hidden;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      padding: 16px;
-      border: 2px solid var(--gold-primary);
-      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.5);
+    @media (max-width: 900px) { .services-grid { grid-template-columns: repeat(3, 1fr); } }
+    @media (max-width: 560px) { .services-grid { grid-template-columns: repeat(2, 1fr); } }
+
+    .service-card {
+      background: linear-gradient(180deg, var(--bg-card-2) 0%, var(--bg-velvet) 100%);
+      border: 1px solid var(--border-gold); border-radius: 18px; overflow: hidden;
+      display: flex; flex-direction: column; justify-content: space-between;
+      transition: all 0.3s ease; cursor: pointer;
     }
 
-    .tarot-back {
-      background: radial-gradient(circle at center, #2e1065 0%, #170d36 70%, #0b071c 100%);
-      background-image: radial-gradient(rgba(245, 194, 73, 0.25) 1px, transparent 1px),
-                        radial-gradient(circle at center, #2e1065 0%, #0f0a24 100%);
-      background-size: 16px 16px, 100% 100%;
+    .service-card:hover {
+      transform: translateY(-5px); border-color: var(--gold-champagne);
+      box-shadow: 0 12px 28px rgba(109, 40, 217, 0.35);
     }
 
-    .tarot-back .emblem {
-      font-size: 3rem;
-      margin-bottom: 10px;
-      filter: drop-shadow(0 0 12px rgba(245, 194, 73, 0.6));
+    .service-art {
+      height: 138px; position: relative; overflow: hidden;
+      border-bottom: 1px solid rgba(245, 208, 138, 0.15);
     }
 
-    .tarot-back span {
-      color: var(--gold-bright);
-      font-weight: 800;
-      font-size: 0.98rem;
+    .service-art img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.4s; }
+    .service-card:hover .service-art img { transform: scale(1.06); }
+
+    .service-body { padding: 14px 12px; text-align: center; }
+    .service-body h3 { font-size: 1.05rem; font-weight: 800; color: var(--gold-champagne); margin-bottom: 4px; }
+    .service-body p { font-size: 0.8rem; color: var(--text-muted); margin-bottom: 12px; min-height: 34px; }
+
+    .workspace-box {
+      background: linear-gradient(160deg, var(--bg-card) 0%, #0d081c 100%);
+      border: 1px solid var(--border-gold); border-radius: 22px;
+      padding: 24px 20px; margin-bottom: 24px;
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.5);
     }
 
-    .tarot-front {
-      background: linear-gradient(145deg, #1e1b4b, #3b0764);
-      transform: rotateY(180deg);
+    .section-header {
+      display: flex; justify-content: space-between; align-items: center;
+      margin-bottom: 18px; padding-bottom: 12px;
+      border-bottom: 1px solid rgba(245, 208, 138, 0.16);
     }
 
-    .tarot-front .emblem {
-      font-size: 3.2rem;
-      margin-bottom: 8px;
+    .section-header h2 { font-size: 1.35rem; font-weight: 800; color: var(--gold-champagne); }
+
+    .tab-view { display: none; animation: fadeIn 0.35s ease; }
+    .tab-view.active { display: block; }
+
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+
+    .zodiac-12 { display: grid; grid-template-columns: repeat(auto-fill, minmax(135px, 1fr)); gap: 12px; }
+
+    .z-item {
+      background: rgba(255, 255, 255, 0.03); border: 1px solid rgba(245, 208, 138, 0.2);
+      border-radius: 16px; padding: 15px 10px; text-align: center; cursor: pointer; transition: all 0.25s;
     }
 
-    .tarot-front strong {
-      color: var(--gold-bright);
-      font-size: 1rem;
+    .z-item:hover { background: rgba(109, 40, 217, 0.25); border-color: var(--gold-champagne); transform: translateY(-3px); }
+    .z-item span { font-size: 2rem; display: block; margin-bottom: 5px; }
+    .z-item strong { color: var(--gold-champagne); font-size: 0.96rem; display: block; }
+    .z-item small { color: var(--text-muted); font-size: 0.74rem; }
+
+    .tarot-trio { display: flex; justify-content: center; gap: 18px; flex-wrap: wrap; margin: 18px 0; perspective: 1000px; }
+
+    .t-card {
+      width: 155px; height: 235px; position: relative; transform-style: preserve-3d;
+      transition: transform 0.7s cubic-bezier(0.34, 1.56, 0.64, 1); cursor: pointer;
     }
 
-    /* منطقة رفع صورة الفنجان */
-    .cup-dropzone {
-      max-width: 480px;
-      margin: 0 auto 20px;
-      padding: 28px 20px;
-      border: 2px dashed rgba(245, 194, 73, 0.55);
-      border-radius: 22px;
-      background: rgba(245, 194, 73, 0.04);
-      cursor: pointer;
-      transition: all 0.3s ease;
+    .t-card:hover:not(.flipped) { transform: translateY(-8px) rotateY(8deg); }
+    .t-card.flipped { transform: rotateY(180deg); }
+
+    .t-face {
+      position: absolute; inset: 0; border-radius: 16px; backface-visibility: hidden;
+      border: 1.5px solid var(--gold-champagne);
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      padding: 14px; text-align: center; box-shadow: 0 10px 25px rgba(0, 0, 0, 0.6);
     }
 
-    .cup-dropzone:hover {
-      background: rgba(245, 194, 73, 0.09);
-      border-color: var(--gold-bright);
+    .t-back {
+      background: radial-gradient(circle at center, #3b137a 0%, #15082b 80%);
+      background-image: radial-gradient(rgba(245, 208, 138, 0.25) 1px, transparent 1px),
+                        radial-gradient(circle at center, #3b137a 0%, #15082b 80%);
+      background-size: 14px 14px, 100% 100%;
     }
 
-    #cupImagePreview {
-      max-width: 230px;
-      max-height: 230px;
-      border-radius: 18px;
-      margin: 14px auto 0;
-      display: none;
-      border: 2px solid var(--gold-primary);
-      box-shadow: 0 8px 25px rgba(0, 0, 0, 0.6);
+    .t-front { background: linear-gradient(155deg, #240d4d, #4c1d95); transform: rotateY(180deg); }
+
+    .form-box { max-width: 520px; margin: 0 auto; display: flex; flex-direction: column; gap: 12px; }
+
+    .mystic-input {
+      width: 100%; background: rgba(7, 5, 15, 0.85);
+      border: 1px solid var(--border-gold); color: var(--text-main);
+      padding: 12px 15px; border-radius: 12px; font-size: 0.96rem; outline: none;
     }
 
-    /* شاشة التحميل السحرية */
-    .mystic-loader {
-      display: none;
-      text-align: center;
-      padding: 36px 20px;
-      margin-top: 24px;
-      background: var(--glass-bg);
-      backdrop-filter: blur(14px);
-      border: 1px solid var(--glass-border);
-      border-radius: 24px;
+    .mystic-input:focus { border-color: var(--gold-champagne); box-shadow: 0 0 0 3px rgba(245, 208, 138, 0.14); }
+
+    .upload-box {
+      border: 1.5px dashed var(--gold-champagne); border-radius: 16px;
+      padding: 24px 16px; text-align: center; background: rgba(245, 208, 138, 0.04); cursor: pointer;
     }
 
-    .orb-spinner {
-      width: 64px;
-      height: 64px;
-      margin: 0 auto 16px;
-      border-radius: 50%;
-      background: radial-gradient(circle at 30% 30%, #ffe082, #7c3aed 70%, #090d16);
-      box-shadow: 0 0 30px rgba(124, 58, 237, 0.75), 0 0 60px rgba(245, 194, 73, 0.4);
-      animation: orbPulse 1.4s ease-in-out infinite alternate;
+    .preview-thumb {
+      max-width: 200px; max-height: 200px; border-radius: 14px;
+      margin: 12px auto 0; display: none; border: 1.5px solid var(--gold-champagne);
     }
 
-    @keyframes orbPulse {
-      from { transform: scale(0.9); filter: hue-rotate(0deg); }
-      to { transform: scale(1.12); filter: hue-rotate(45deg); }
+    .mirror-options { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 10px; margin-top: 14px; }
+
+    .mirror-pill {
+      background: rgba(109, 40, 217, 0.16); border: 1px solid var(--border-gold);
+      color: var(--gold-champagne); padding: 12px 15px; border-radius: 14px;
+      font-weight: 700; font-size: 0.92rem; cursor: pointer; text-align: right;
+      display: flex; align-items: center; gap: 10px; transition: all 0.25s;
     }
 
-    /* بطاقة النتيجة الفاخرة */
-    .oracle-result {
-      display: none;
-      margin-top: 28px;
-      background: linear-gradient(165deg, rgba(22, 30, 58, 0.92), rgba(9, 13, 26, 0.96));
-      backdrop-filter: blur(20px);
-      border: 1.5px solid var(--gold-primary);
-      border-radius: 26px;
-      padding: 28px 24px;
-      box-shadow: 0 20px 55px rgba(0, 0, 0, 0.65), 0 0 30px rgba(245, 194, 73, 0.14);
-      animation: panelRise 0.5s ease;
+    .mirror-pill:hover { background: rgba(245, 208, 138, 0.16); transform: translateX(-4px); }
+
+    .reading-output {
+      display: none; margin-top: 20px;
+      background: linear-gradient(165deg, #1b1136 0%, #0c071a 100%);
+      border: 1.5px solid var(--gold-champagne); border-radius: 20px;
+      padding: 22px 20px; box-shadow: 0 15px 40px rgba(0, 0, 0, 0.65);
     }
 
-    .oracle-top {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      padding-bottom: 16px;
-      margin-bottom: 18px;
-      border-bottom: 1px solid rgba(245, 194, 73, 0.25);
+    .reading-output h3 {
+      color: var(--gold-champagne); font-size: 1.25rem;
+      margin-bottom: 12px; padding-bottom: 10px;
+      border-bottom: 1px solid rgba(245, 208, 138, 0.2);
     }
 
-    .oracle-title-wrap {
-      display: flex;
-      align-items: center;
-      gap: 12px;
+    .reading-text { line-height: 1.9; font-size: 1.02rem; white-space: pre-line; color: #f3e8ff; }
+
+    .bottom-widgets { display: grid; grid-template-columns: 1.1fr 1fr 0.9fr; gap: 16px; }
+    @media (max-width: 960px) { .bottom-widgets { grid-template-columns: 1fr; } }
+
+    .widget-panel {
+      background: linear-gradient(180deg, var(--bg-card) 0%, #0b0717 100%);
+      border: 1px solid var(--border-gold); border-radius: 20px; padding: 18px 16px;
     }
 
-    .oracle-title-wrap h3 {
-      font-family: 'Amiri', serif;
-      font-size: 1.6rem;
-      color: var(--gold-bright);
+    .widget-panel h4 {
+      color: var(--gold-champagne); font-size: 1.08rem; margin-bottom: 14px;
+      display: flex; align-items: center; justify-content: space-between;
     }
 
-    .luck-meter {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      background: rgba(245, 194, 73, 0.12);
-      border: 1px solid rgba(245, 194, 73, 0.35);
-      padding: 6px 14px;
-      border-radius: 999px;
-      font-size: 0.9rem;
-      font-weight: 800;
-      color: var(--gold-bright);
+    .price-row {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 9px 0; border-bottom: 1px solid rgba(255, 255, 255, 0.06); font-size: 0.9rem;
     }
 
-    .oracle-body {
-      font-size: 1.08rem;
-      line-height: 1.95;
-      color: #f1f5f9;
-      white-space: pre-line;
+    .price-row:last-child { border-bottom: none; }
+
+    .free-badge {
+      font-size: 0.74rem; padding: 2px 8px; border-radius: 99px;
+      border: 1px solid var(--border-gold); color: var(--gold-champagne);
     }
 
-    .oracle-toolbar {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 12px;
-      margin-top: 22px;
-      padding-top: 18px;
-      border-top: 1px solid rgba(255, 255, 255, 0.1);
+    .plus-list { list-style: none; margin-bottom: 16px; }
+    .plus-list li { font-size: 0.88rem; color: var(--text-muted); margin-bottom: 8px; display: flex; align-items: center; gap: 8px; }
+    .plus-list li::before { content: "✓"; color: var(--gold-champagne); font-weight: 900; }
+
+    .chat-sidebar {
+      background: linear-gradient(180deg, #160e2c 0%, #0a0617 100%);
+      border: 1px solid var(--border-gold); border-radius: 22px; overflow: hidden;
+      display: flex; flex-direction: column; height: 640px;
+      position: sticky; top: 76px; box-shadow: 0 20px 45px rgba(0, 0, 0, 0.6);
     }
 
-    .tool-btn {
-      background: rgba(255, 255, 255, 0.07);
-      color: var(--text-light);
-      border: 1px solid rgba(245, 194, 73, 0.3);
-      padding: 10px 18px;
-      border-radius: 12px;
-      font-size: 0.94rem;
-      font-weight: 700;
-      cursor: pointer;
-      transition: all 0.25s;
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
+    .chat-header {
+      background: rgba(245, 208, 138, 0.07); padding: 14px 16px;
+      border-bottom: 1px solid var(--border-gold);
+      display: flex; align-items: center; gap: 12px;
     }
 
-    .tool-btn:hover {
-      background: rgba(245, 194, 73, 0.18);
-      border-color: var(--gold-primary);
-      color: var(--gold-bright);
+    .chat-avatar {
+      width: 44px; height: 44px; border-radius: 50%;
+      border: 1.5px solid var(--gold-champagne); overflow: hidden;
     }
+
+    .chat-avatar img { width: 100%; height: 100%; object-fit: cover; }
+
+    .chat-messages { flex: 1; padding: 16px; overflow-y: auto; display: flex; flex-direction: column; gap: 12px; }
+
+    .msg { max-width: 86%; padding: 11px 14px; border-radius: 16px; font-size: 0.92rem; line-height: 1.65; white-space: pre-line; }
+
+    .msg-miro {
+      align-self: flex-start; background: rgba(109, 40, 217, 0.24);
+      border: 1px solid rgba(168, 85, 247, 0.35); color: #f3e8ff; border-bottom-right-radius: 4px;
+    }
+
+    .msg-user {
+      align-self: flex-end; background: rgba(245, 208, 138, 0.16);
+      border: 1px solid var(--border-gold); color: var(--gold-champagne); border-bottom-left-radius: 4px;
+    }
+
+    .chat-input-bar {
+      padding: 12px; border-top: 1px solid var(--border-gold);
+      display: flex; gap: 8px; background: rgba(7, 5, 15, 0.9);
+    }
+
+    .chat-input-bar input {
+      flex: 1; background: rgba(255, 255, 255, 0.05);
+      border: 1px solid var(--border-gold); color: var(--text-main);
+      padding: 10px 12px; border-radius: 12px; font-size: 0.9rem; outline: none;
+    }
+
+    .send-circle {
+      width: 42px; height: 42px; border-radius: 12px;
+      background: linear-gradient(135deg, #f5d08a, #d49b35);
+      color: #090514; border: none; font-weight: 900; cursor: pointer;
+      display: flex; align-items: center; justify-content: center;
+    }
+
+    .loader-inline { display: none; text-align: center; padding: 20px; color: var(--gold-champagne); font-weight: 700; }
 
     footer {
-      text-align: center;
-      margin-top: 48px;
-      padding-top: 22px;
-      border-top: 1px solid rgba(255, 255, 255, 0.08);
-      color: var(--text-dim);
-      font-size: 0.92rem;
+      text-align: center; padding: 24px 16px; border-top: 1px solid var(--border-gold);
+      color: var(--text-muted); font-size: 0.88rem; position: relative; z-index: 2;
     }
   </style>
 </head>
 <body>
-  <canvas id="cosmosCanvas"></canvas>
-  <div class="nebula-glow glow-1"></div>
-  <div class="nebula-glow glow-2"></div>
+  <canvas id="cosmicDust"></canvas>
 
-  <div class="wrapper">
-    <!-- الواجهة الترحيبية مع شخصية ميرو -->
-    <header class="hero-banner">
-      <div class="hero-text">
-        <div class="live-pill">
-          <span class="pulse-dot"></span>
-          <span>مرصد ميرو الفلكي • تحديث مباشر 2026</span>
-        </div>
-        <h1>قصر ميرو للأبراج والتاروت والفنجان</h1>
-        <p>أهلاً بيكم بعالم الأسرار والطاقة الإيجابية! اختار برجك، اسحب بطاقة التاروت، أو صوّر فنجانك وخلي ميرو يبشّرك بالخير والرزق بلهجتنا العراقية الدافية.</p>
+  <header class="topbar">
+    <a href="#" class="brand-logo" onclick="switchSection('sec-zodiac')">
+      <div class="moon-emblem">🌙</div>
+      <div class="brand-title">
+        <span class="en">Miro</span>
+        <span class="ar">ميرو • عالمك الخفي</span>
       </div>
+    </a>
 
-      <div class="miro-character-box">
-        <div class="miro-avatar-ring">
-          <div class="miro-avatar-inner" id="miroFace">👳‍♂️</div>
-        </div>
-        <div class="miro-speech" id="miroBubble">هلا بالغالين! جاهز أكشف لكم بشارة اليوم ✨</div>
-      </div>
-    </header>
-
-    <!-- أزرار التنقل الرئيسية -->
-    <nav class="nav-dock">
-      <button class="nav-item active" onclick="openTab('tab-zodiac', this, '♈', 'اختار برجك وشوف الفلك شضاملك اليوم!')">
-        <span>♈</span> توقعات الأبراج
-      </button>
-      <button class="nav-item" onclick="openTab('tab-tarot', this, '🔮', 'صفّي نيتك واسحب بطاقة التاروت!')">
-        <span>🃏</span> بطاقات التاروت
-      </button>
-      <button class="nav-item" onclick="openTab('tab-coffee', this, '☕', 'ارفع صورة فنجانك وخلي نقرا الرموز!')">
-        <span>☕</span> قراءة الفنجان
-      </button>
-      <button class="nav-item" onclick="openTab('tab-love', this, '💞', 'خلّ نشوف نسبة الانسجام بينكم!')">
-        <span>💞</span> توافق الأبراج والأسماء
-      </button>
-      <button class="nav-item" onclick="openTab('tab-luck', this, '🍀', 'وصفة ميرو لجذب الرزق والحظ الحلو!')">
-        <span>🍀</span> مفتاح الحظ اليومي
-      </button>
+    <nav class="top-links">
+      <button class="top-link active" onclick="switchSection('sec-zodiac', this)">الأبراج</button>
+      <button class="top-link" onclick="switchSection('sec-tarot', this)">التاروت</button>
+      <button class="top-link" onclick="switchSection('sec-palm', this)">قراءة الكف</button>
+      <button class="top-link" onclick="switchSection('sec-coffee', this)">قراءة الفنجان</button>
+      <button class="top-link" onclick="switchSection('sec-mirror', this)">مرآة ميرو</button>
+      <button class="top-link" onclick="switchSection('sec-love', this)">الحب والتوافق</button>
     </nav>
 
-    <!-- 1. قسم الأبراج -->
-    <section id="tab-zodiac" class="tab-panel active">
-      <div class="zodiac-showcase" id="zodiacContainer"></div>
-    </section>
+    <div class="user-pill" onclick="setVisitorName()">
+      <span>✨</span>
+      <span id="visitorGreeting">مرحباً بك يا ضيف ميرو</span>
+    </div>
+  </header>
 
-    <!-- 2. قسم التاروت ثلاثي الأبعاد -->
-    <section id="tab-tarot" class="tab-panel">
-      <div class="glass-card">
-        <h2>🃏 اسحب بطاقة التاروت السحرية</h2>
-        <p>ركّز بسؤالك أو أمنيتك بقلبك، واختر إحدى البطاقات الثلاث لتنقلب وتكشف رسالتك:</p>
-        <div class="form-stack">
-          <input type="text" id="tarotIntent" class="field-input" placeholder="اكتب سؤالك أو الموضوع اللي شاغل بالك (اختياري)..." />
+  <main class="dashboard-layout">
+    <div>
+      <section class="hero-card">
+        <div class="hero-content">
+          <div class="hero-tag">🌙 أنا ميرو .. مزيج من الحدس والمعرفة</div>
+          <h1>مرحباً بك في عالم ميرو</h1>
+          <p>هنا تلتقي النجوم .. والتاروت .. والطاقة .. معك. أحمل لك رسائل الكون بلغة يفهمها قلبك وبروح عراقية دافئة.</p>
+          <button class="gold-btn" onclick="switchSection('sec-tarot')">✨ ابدأ رحلتك الآن</button>
         </div>
-        <div class="tarot-deck">
-          <div class="tarot-3d" onclick="flipAndReadTarot(this, 'بطاقة الشمس والانفراج القريب', '🌞')">
-            <div class="tarot-face tarot-back">
-              <div class="emblem">✨</div>
-              <span>البطاقة الأولى</span>
-            </div>
-            <div class="tarot-face tarot-front">
-              <div class="emblem">🌞</div>
-              <strong>بطاقة الشمس والانفراج</strong>
-            </div>
-          </div>
 
-          <div class="tarot-3d" onclick="flipAndReadTarot(this, 'بطاقة نجمة الحظ والرزق المفاجئ', '🌟')">
-            <div class="tarot-face tarot-back">
-              <div class="emblem">🔮</div>
-              <span>البطاقة الثانية</span>
-            </div>
-            <div class="tarot-face tarot-front">
-              <div class="emblem">🌟</div>
-              <strong>بطاقة نجمة الحظ</strong>
-            </div>
-          </div>
+        <div class="hero-visual">
+          <img src="miro-hero.svg" alt="ميرو" />
+        </div>
+      </section>
 
-          <div class="tarot-3d" onclick="flipAndReadTarot(this, 'بطاقة القمر وكشف المستور', '🌙')">
-            <div class="tarot-face tarot-back">
-              <div class="emblem">⚜️</div>
-              <span>البطاقة الثالثة</span>
-            </div>
-            <div class="tarot-face tarot-front">
-              <div class="emblem">🌙</div>
-              <strong>بطاقة القمر والبشارة</strong>
-            </div>
+      <section class="services-grid">
+        <div class="service-card" onclick="switchSection('sec-zodiac')">
+          <div class="service-art"><img src="zodiac.svg" alt="الأبراج" /></div>
+          <div class="service-body">
+            <h3>الأبراج</h3>
+            <p>اكتشف ما تخبئه لك النجوم اليوم</p>
+            <button class="outline-gold-btn">تصفح الأبراج</button>
           </div>
         </div>
-      </div>
-    </section>
 
-    <!-- 3. قسم قراءة الفنجان -->
-    <section id="tab-coffee" class="tab-panel">
-      <div class="glass-card">
-        <h2>☕ فنجانك يحجي وميرو يفسّر</h2>
-        <p>التقط صورة واضحة لداخل فنجان القهوة، وارفعها هنا حتى يحلل ميرو خطوطها ورموزها:</p>
-        <div class="cup-dropzone" onclick="document.getElementById('coffeeFile').click()">
-          <div style="font-size: 2.2rem; margin-bottom: 8px;">📸</div>
-          <div style="font-weight: 800; color: var(--gold-bright);">اضغط هنا لاختيار صورة الفنجان</div>
-          <div style="font-size: 0.85rem; color: var(--text-dim); margin-top: 4px;">يدعم صور الكاميرا والموبايل مباشرة</div>
-          <input type="file" id="coffeeFile" accept="image/*" style="display:none" onchange="handleCupUpload(event)" />
-          <img id="cupImagePreview" alt="صورة الفنجان" />
-        </div>
-        <div class="form-stack">
-          <input type="text" id="coffeeTopic" class="field-input" placeholder="على شنو تحب يركز ميرو؟ (الرزق، العاطفة، السفر، خبر منتظر...)" />
-        </div>
-        <button class="gold-cta" onclick="analyzeCoffeeCup()">✨ اقرأ فنجاني يا ميرو</button>
-      </div>
-    </section>
-
-    <!-- 4. قسم توافق الأبراج والأسماء -->
-    <section id="tab-love" class="tab-panel">
-      <div class="glass-card">
-        <h2>💞 مقياس التوافق والانسجام</h2>
-        <p>اكتب اسمك وبرجك واسم الطرف الثاني وبرجه، وخلي ميرو يحسب طاقة التوافق بينكم:</p>
-        <div class="form-stack">
-          <div class="form-row">
-            <input type="text" id="nameOne" class="field-input" placeholder="اسمك الأول..." />
-            <select id="zodiacOne" class="field-input"></select>
-          </div>
-          <div class="form-row">
-            <input type="text" id="nameTwo" class="field-input" placeholder="اسم الطرف الثاني..." />
-            <select id="zodiacTwo" class="field-input"></select>
+        <div class="service-card" onclick="switchSection('sec-tarot')">
+          <div class="service-art"><img src="tarot.svg" alt="التاروت" /></div>
+          <div class="service-body">
+            <h3>التاروت</h3>
+            <p>رسائل من عالم الروح والحدس</p>
+            <button class="outline-gold-btn">اسحب بطاقة الآن</button>
           </div>
         </div>
-        <button class="gold-cta" onclick="checkCompatibility()">💖 احسب نسبة التوافق الآن</button>
-      </div>
-    </section>
 
-    <!-- 5. قسم مفتاح الحظ اليومي -->
-    <section id="tab-luck" class="tab-panel">
-      <div class="glass-card">
-        <h2>🍀 وصفة ميرو لجذب الحظ والطاقة الحلوة</h2>
-        <p>اختر الهدف اللي تتمنى يتيسر اليوم، وخذ خطة عملية واقعية تفتح لك أبواب التوفيق:</p>
-        <div class="form-stack">
-          <input type="text" id="seekerName" class="field-input" placeholder="اسمك الأول (اختياري)..." />
-          <select id="luckGoal" class="field-input">
-            <option value="تيسير الرزق والبركة بالعمل والمشاريع">تيسير الرزق والبركة بالعمل والمشاريع</option>
-            <option value="راحة البال وطرد التوتر والطاقة السلبية">راحة البال وطرد التوتر والطاقة السلبية</option>
-            <option value="القبول والمحبة وتقوية العلاقات">القبول والمحبة وتقوية العلاقات</option>
-            <option value="سماع خبر مفرح وبداية صفحة جديدة">سماع خبر مفرح وبداية صفحة جديدة</option>
-          </select>
+        <div class="service-card" onclick="switchSection('sec-palm')">
+          <div class="service-art"><img src="palm.svg" alt="قراءة الكف" /></div>
+          <div class="service-body">
+            <h3>قراءة الكف</h3>
+            <p>اكتشف خبايا شخصيتك ومسارك</p>
+            <button class="outline-gold-btn">جربها الآن</button>
+          </div>
         </div>
-        <button class="gold-cta" onclick="generateLuckRecipe()">🌟 أعطني مفتاح الحظ اليوم</button>
-      </div>
-    </section>
 
-    <!-- شاشة التحميل -->
-    <div class="mystic-loader" id="mysticLoader">
-      <div class="orb-spinner"></div>
-      <div style="font-size: 1.15rem; font-weight: 800; color: var(--gold-bright);">ميرو يتأمل النجوم ويحضّر لك القراءة... لحظات 🔮</div>
+        <div class="service-card" onclick="switchSection('sec-coffee')">
+          <div class="service-art"><img src="coffee.svg" alt="قراءة الفنجان" /></div>
+          <div class="service-body">
+            <h3>قراءة الفنجان</h3>
+            <p>تفاصيل صغيرة .. تكشف الكثير</p>
+            <button class="outline-gold-btn">جربها الآن</button>
+          </div>
+        </div>
+
+        <div class="service-card" onclick="switchSection('sec-mirror')">
+          <div class="service-art"><img src="mirror.svg" alt="مرآة ميرو" /></div>
+          <div class="service-body">
+            <h3>مرآة ميرو</h3>
+            <p>اكتشف ذاتك بعمق وصفاء</p>
+            <button class="outline-gold-btn">ادخل المرآة</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="workspace-box">
+        <div id="sec-zodiac" class="tab-view active">
+          <div class="section-header">
+            <h2>♈ برجك اليوم</h2>
+            <span style="color: var(--text-muted); font-size: 0.88rem;">اختر برجك لقراءة التوقعات الكاملة</span>
+          </div>
+          <div class="zodiac-12" id="zodiacGrid"></div>
+        </div>
+
+        <div id="sec-tarot" class="tab-view">
+          <div class="section-header">
+            <h2>🃏 التاروت • اسحب بطاقة</h2>
+            <span style="color: var(--text-muted); font-size: 0.88rem;">ركّز على سؤالك .. ودع الطاقة تقودك</span>
+          </div>
+          <div class="form-box" style="margin-bottom: 14px;">
+            <input type="text" id="tarotQuestion" class="mystic-input" placeholder="اكتب سؤالك السري هنا قبل سحب البطاقة (اختياري)..." />
+          </div>
+          <div class="tarot-trio">
+            <div class="t-card" onclick="drawTarotCard(this, 'بطاقة النجمة والأمل', '🌟')">
+              <div class="t-face t-back"><span style="font-size:2.4rem">🌙</span><strong style="color:var(--gold-champagne); margin-top:8px;">البطاقة الأولى</strong></div>
+              <div class="t-face t-front"><span style="font-size:2.6rem">🌟</span><strong style="color:var(--gold-champagne); margin-top:8px;">بطاقة النجمة</strong></div>
+            </div>
+            <div class="t-card" onclick="drawTarotCard(this, 'بطاقة الشمس والفرج', '🌞')">
+              <div class="t-face t-back"><span style="font-size:2.4rem">✨</span><strong style="color:var(--gold-champagne); margin-top:8px;">البطاقة الثانية</strong></div>
+              <div class="t-face t-front"><span style="font-size:2.6rem">🌞</span><strong style="color:var(--gold-champagne); margin-top:8px;">بطاقة الشمس</strong></div>
+            </div>
+            <div class="t-card" onclick="drawTarotCard(this, 'بطاقة القمر والحدس', '🔮')">
+              <div class="t-face t-back"><span style="font-size:2.4rem">⚜️</span><strong style="color:var(--gold-champagne); margin-top:8px;">البطاقة الثالثة</strong></div>
+              <div class="t-face t-front"><span style="font-size:2.6rem">🔮</span><strong style="color:var(--gold-champagne); margin-top:8px;">بطاقة القمر</strong></div>
+            </div>
+          </div>
+        </div>
+
+        <div id="sec-palm" class="tab-view">
+          <div class="section-header">
+            <h2>✋ قراءة الكف بالذكاء الاصطناعي</h2>
+            <span style="color: var(--text-muted); font-size: 0.88rem;">ارفع صورة واضحة لراحة يدك</span>
+          </div>
+          <div class="form-box">
+            <div class="upload-box" onclick="document.getElementById('palmInput').click()">
+              <div style="font-size: 2rem;">✋</div>
+              <div style="color: var(--gold-champagne); font-weight: 700;">اضغط لرفع صورة راحة اليد</div>
+              <input type="file" id="palmInput" accept="image/*" style="display:none" onchange="previewImage(event, 'palmPreview', 'palm')" />
+              <img id="palmPreview" class="preview-thumb" alt="معاينة الكف" />
+            </div>
+            <button class="gold-btn" style="justify-content:center;" onclick="analyzeImageReading('palm')">✨ اكشف خطوط الكف الآن</button>
+          </div>
+        </div>
+
+        <div id="sec-coffee" class="tab-view">
+          <div class="section-header">
+            <h2>☕ قراءة الفنجان</h2>
+            <span style="color: var(--text-muted); font-size: 0.88rem;">تفاصيل صغيرة .. تكشف الكثير</span>
+          </div>
+          <div class="form-box">
+            <div class="upload-box" onclick="document.getElementById('coffeeInput').click()">
+              <div style="font-size: 2rem;">☕</div>
+              <div style="color: var(--gold-champagne); font-weight: 700;">اضغط لرفع صورة فنجان القهوة</div>
+              <input type="file" id="coffeeInput" accept="image/*" style="display:none" onchange="previewImage(event, 'coffeePreview', 'coffee')" />
+              <img id="coffeePreview" class="preview-thumb" alt="معاينة الفنجان" />
+            </div>
+            <input type="text" id="coffeeNote" class="mystic-input" placeholder="تركيز خاص؟ (عاطفة، رزق، سفر...)" />
+            <button class="gold-btn" style="justify-content:center;" onclick="analyzeImageReading('coffee')">✨ اقرأ فنجاني يا ميرو</button>
+          </div>
+        </div>
+
+        <div id="sec-mirror" class="tab-view">
+          <div class="section-header">
+            <h2>🪞 مرآة ميرو</h2>
+            <span style="color: var(--text-muted); font-size: 0.88rem;">لا تنظر إلى وجهك .. انظر إلى ما خلفه</span>
+          </div>
+          <div class="mirror-options">
+            <button class="mirror-pill" onclick="askMirror('مرآة اليوم: ما الرسالة الخفية التي يرسلها لي الكون اليوم؟')">🪞 مرآة اليوم</button>
+            <button class="mirror-pill" onclick="askMirror('ماذا تخفي مشاعري في هذه المرحلة وما الذي أحتاجه لأرتاح؟')">💜 ماذا تخفي مشاعرك؟</button>
+            <button class="mirror-pill" onclick="askMirror('ما الذي ينتظرني قريباً وكيف أستعد له بأفضل طاقة؟')">✨ ما الذي ينتظرك قريباً؟</button>
+            <button class="mirror-pill" onclick="askMirror('ما الجانب الخفي في شخصيتي الذي يراه الآخرون ويعجبهم بي؟')">👁️ الجانب الذي يراه الآخرون منك</button>
+          </div>
+        </div>
+
+        <div id="sec-love" class="tab-view">
+          <div class="section-header">
+            <h2>💞 الحب والتوافق</h2>
+            <span style="color: var(--text-muted); font-size: 0.88rem;">اكتشف انسجام الأرواح والأبراج</span>
+          </div>
+          <div class="form-box">
+            <input type="text" id="loveName1" class="mystic-input" placeholder="اسمك الأول..." />
+            <input type="text" id="loveName2" class="mystic-input" placeholder="اسم الشريك أو الشخص المقصود..." />
+            <select id="loveType" class="mystic-input">
+              <option value="قراءة الحب والتوافق العاطفي">قراءة الحب والتوافق العاطفي</option>
+              <option value="مشاعره نحوي الآن">مشاعره نحوي الآن</option>
+              <option value="مستقبل العلاقة بيننا">مستقبل العلاقة بيننا</option>
+            </select>
+            <button class="gold-btn" style="justify-content:center;" onclick="analyzeLove()">💖 ابدأ قراءة التوافق</button>
+          </div>
+        </div>
+
+        <div class="loader-inline" id="mainLoader">🔮 ميرو يتأمل النجوم ويحضّر لك القراءة... لحظات</div>
+
+        <div class="reading-output" id="readingOutput">
+          <h3 id="readingTitle">✨ رسالة ميرو</h3>
+          <div class="reading-text" id="readingText"></div>
+          <div style="margin-top: 14px; display: flex; gap: 10px; flex-wrap: wrap;">
+            <button class="outline-gold-btn" style="width:auto;" onclick="copyReading()">📋 نسخ القراءة</button>
+            <button class="outline-gold-btn" style="width:auto;" onclick="shareWA()">📲 مشاركة عبر واتساب</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="bottom-widgets">
+        <div class="widget-panel">
+          <h4><span>أحدث القراءات</span> <small style="color:var(--text-muted); font-size:0.78rem;">تحديث اليوم</small></h4>
+          <div class="price-row">
+            <span>🃏 قراءة تاروت شاملة</span>
+            <button class="free-badge" style="background:none; cursor:pointer;" onclick="switchSection('sec-tarot')">تفاصيل</button>
+          </div>
+          <div class="price-row">
+            <span>☕ قراءة الفنجان</span>
+            <button class="free-badge" style="background:none; cursor:pointer;" onclick="switchSection('sec-coffee')">تفاصيل</button>
+          </div>
+          <div class="price-row">
+            <span>✋ قراءة الكف</span>
+            <button class="free-badge" style="background:none; cursor:pointer;" onclick="switchSection('sec-palm')">تفاصيل</button>
+          </div>
+        </div>
+
+        <div class="widget-panel">
+          <h4><span>أسعار القراءات</span> <small style="color:var(--gold-champagne); font-size:0.78rem;">تجربة مجانية متاحة</small></h4>
+          <div class="price-row">
+            <span>قراءة الكف</span>
+            <span><span class="free-badge">تجربة مجانية</span> 1,500 د.ع</span>
+          </div>
+          <div class="price-row">
+            <span>قراءة الفنجان</span>
+            <span><span class="free-badge">تجربة مجانية</span> 1,500 د.ع</span>
+          </div>
+          <div class="price-row">
+            <span>بطاقة تاروت واحدة</span>
+            <span>1,000 د.ع</span>
+          </div>
+          <div class="price-row">
+            <span>القراءة الشاملة</span>
+            <span>3,000 د.ع</span>
+          </div>
+        </div>
+
+        <div class="widget-panel" style="background: radial-gradient(circle at top right, #2e1065, #0b0717);">
+          <h4><span>👑 ميرو بلس</span></h4>
+          <ul class="plus-list">
+            <li>قراءات إضافية بلا حدود</li>
+            <li>محادثات أعمق مع ميرو</li>
+            <li>ميزات خاصة في مرآة ميرو</li>
+            <li>أولوية في القراءة الشاملة</li>
+          </ul>
+          <button class="gold-btn" style="width:100%; justify-content:center;" onclick="switchSection('sec-mirror')">اكتشف باقات ميرو بلس</button>
+        </div>
+      </section>
     </div>
 
-    <!-- صندوق النتيجة -->
-    <article class="oracle-result" id="oracleResult">
-      <div class="oracle-top">
-        <div class="oracle-title-wrap">
-          <span style="font-size: 1.8rem;">✨</span>
-          <h3 id="oracleHeading">قراءة ميرو</h3>
+    <aside class="chat-sidebar">
+      <div class="chat-header">
+        <div class="chat-avatar"><img src="miro-hero.svg" alt="ميرو" /></div>
+        <div>
+          <div style="font-weight: 800; color: var(--gold-champagne); font-size: 1rem;">محادثة ميرو</div>
+          <div style="font-size: 0.78rem; color: #4ade80;">● متصل الآن</div>
         </div>
-        <div class="luck-meter" id="luckScoreBadge">نسبة الحظ اليوم: 92% 🌟</div>
       </div>
-      <div class="oracle-body" id="oracleBody"></div>
-      <div class="oracle-toolbar">
-        <button class="tool-btn" onclick="copyReading()">📋 نسخ القراءة</button>
-        <button class="tool-btn" onclick="shareOnWhatsApp()">📲 مشاركة عبر واتساب</button>
-        <button class="tool-btn" onclick="downloadStoryCard()">🖼️ حفظ كصورة للستوري</button>
+
+      <div class="chat-messages" id="chatMessages">
+        <div class="msg msg-miro">أهلاً بك يا غالي 🌙
+أنا ميرو. هل ترغب في معرفة ما تحمله لك النجوم اليوم؟ اسألني أي شيء يدور ببالك!</div>
       </div>
-    </article>
 
-    <footer>
-      جميع الحقوق محفوظة © قصر ميرو الفلكي 2026 • للتفاؤل وبث الطاقة الإيجابية
-    </footer>
-  </div>
+      <div class="chat-input-bar">
+        <input type="text" id="chatInput" placeholder="اكتب رسالتك هنا ..." onkeydown="if(event.key==='Enter') sendChat()" />
+        <button class="send-circle" onclick="sendChat()">➤</button>
+      </div>
+    </aside>
+  </main>
 
-  <!-- لوحة مخفية لتوليد صورة الستوري -->
-  <canvas id="storyCanvas" width="1080" height="1920" style="display:none;"></canvas>
+  <footer>
+    ميرو .. أكثر من مجرد تنبؤات .. إنها رحلة لاكتشاف ذاتك • جميع الحقوق محفوظة © ميرو 2026
+  </footer>
 
   <script>
-    // رابط الجسر السري الخاص بك في Cloudflare
     const GEMINI_URL = "https://miro.omar-alkaissi85.workers.dev";
 
-    const ZODIAC_LIST = [
-      { name: "برج الحمل", dates: "21 آذار - 19 نيسان", icon: "♈", element: "ناري 🔥" },
-      { name: "برج الثور", dates: "20 نيسان - 20 أيار", icon: "♉", element: "ترابي 🌿" },
-      { name: "برج الجوزاء", dates: "21 أيار - 20 حزيران", icon: "♊", element: "هوائي 💨" },
-      { name: "برج السرطان", dates: "21 حزيران - 22 تموز", icon: "♋", element: "مائي 💧" },
-      { name: "برج الأسد", dates: "23 تموز - 22 آب", icon: "♌", element: "ناري 🔥" },
-      { name: "برج العذراء", dates: "23 آب - 22 أيلول", icon: "♍", element: "ترابي 🌿" },
-      { name: "برج الميزان", dates: "23 أيلول - 22 تشرين1", icon: "♎", element: "هوائي 💨" },
-      { name: "برج العقرب", dates: "23 تشرين1 - 21 تشرين2", icon: "♏", element: "مائي 💧" },
-      { name: "برج القوس", dates: "22 تشرين2 - 21 كانون1", icon: "♐", element: "ناري 🔥" },
-      { name: "برج الجدي", dates: "22 كانون1 - 19 كانون2", icon: "♑", element: "ترابي 🌿" },
-      { name: "برج الدلو", dates: "20 كانون2 - 18 شباط", icon: "♒", element: "هوائي 💨" },
-      { name: "برج الحوت", dates: "19 شباط - 20 آذار", icon: "♓", element: "مائي 💧" }
+    const ZODIACS = [
+      { name: "برج الحمل", dates: "21 آذار - 19 نيسان", icon: "♈" },
+      { name: "برج الثور", dates: "20 نيسان - 20 أيار", icon: "♉" },
+      { name: "برج الجوزاء", dates: "21 أيار - 20 حزيران", icon: "♊" },
+      { name: "برج السرطان", dates: "21 حزيران - 22 تموز", icon: "♋" },
+      { name: "برج الأسد", dates: "23 تموز - 22 آب", icon: "♌" },
+      { name: "برج العذراء", dates: "23 آب - 22 أيلول", icon: "♍" },
+      { name: "برج الميزان", dates: "23 أيلول - 22 تشرين1", icon: "♎" },
+      { name: "برج العقرب", dates: "23 تشرين1 - 21 تشرين2", icon: "♏" },
+      { name: "برج القوس", dates: "22 تشرين2 - 21 كانون1", icon: "♐" },
+      { name: "برج الجدي", dates: "22 كانون1 - 19 كانون2", icon: "♑" },
+      { name: "برج الدلو", dates: "20 كانون2 - 18 شباط", icon: "♒" },
+      { name: "برج الحوت", dates: "19 شباط - 20 آذار", icon: "♓" }
     ];
 
-    const MIRO_PERSONA = `أنت "ميرو"، خبير فلكي وشخصية عراقية بغدادية محبوبة، خفيفة الظل، حكيمة ومتفائلة.
-تتحدث باللهجة العراقية المهذبة والواضحة لكل العرب.
-اجعل قراءاتك غنية ومقسمة بوضوح باستخدام رموز تعبيرية أنيقة (مثل: ✨ الحالة العامة، 💼 الرزق والعمل، ❤️ العاطفة والعلاقات، 💡 نصيحة ميرو الذهبية، 🎨 رقم ولون الحظ).
-ابتعد تماماً عن التشاؤم أو التخويف، واختم دائماً بدعوة عراقية دافئة ترفع المعنويات.`;
+    const SYSTEM_PROMPT = `أنت "ميرو"، شخصية غامضة، دافئة، حكيمة، تتحدث بلغة عربية شاعرية ممزوجة بروح عراقية محببة ("أنا ميرو .. مزيج من الحدس والمعرفة، أحمل لك رسائل الكون بلغة تفهمها قلبك").
+اجعل إجاباتك منظمة، مشوقة، إيجابية، وتبعث الأمل والطمأنينة.`;
 
-    let uploadedCupBase64 = null;
-    let uploadedCupMime = null;
+    let visitorName = "";
+    const uploadedImages = { palm: null, coffee: null };
 
-    // رسم النجوم المتحركة في الخلفية
-    function initStarfield() {
-      const canvas = document.getElementById("cosmosCanvas");
+    function initCosmicDust() {
+      const canvas = document.getElementById("cosmicDust");
       const ctx = canvas.getContext("2d");
-      let stars = [];
-
+      let particles = [];
       function resize() {
         canvas.width = window.innerWidth;
         canvas.height = window.innerHeight;
-        stars = Array.from({ length: 95 }, () => ({
+        particles = Array.from({ length: 85 }, () => ({
           x: Math.random() * canvas.width,
           y: Math.random() * canvas.height,
-          r: Math.random() * 1.7 + 0.3,
-          speed: Math.random() * 0.25 + 0.05,
-          alpha: Math.random()
+          r: Math.random() * 1.6 + 0.3,
+          vy: Math.random() * 0.22 + 0.05,
+          gold: Math.random() > 0.35
         }));
       }
-
-      function animate() {
+      function loop() {
         ctx.clearRect(0, 0, canvas.width, canvas.height);
-        for (const s of stars) {
-          s.y -= s.speed;
-          if (s.y < 0) s.y = canvas.height;
-          s.alpha += (Math.random() - 0.5) * 0.04;
-          s.alpha = Math.max(0.2, Math.min(0.95, s.alpha));
+        for (const p of particles) {
+          p.y -= p.vy;
+          if (p.y < 0) p.y = canvas.height;
           ctx.beginPath();
-          ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
-          ctx.fillStyle = `rgba(255, 232, 163, ${s.alpha})`;
+          ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+          ctx.fillStyle = p.gold ? "rgba(245, 208, 138, 0.55)" : "rgba(192, 132, 252, 0.45)";
           ctx.fill();
         }
-        requestAnimationFrame(animate);
+        requestAnimationFrame(loop);
       }
-
       window.addEventListener("resize", resize);
       resize();
-      animate();
+      loop();
     }
 
-    function updateMiroMood(emoji, text) {
-      document.getElementById("miroFace").textContent = emoji;
-      document.getElementById("miroBubble").textContent = text;
+    function setVisitorName() {
+      const name = prompt("ما هو اسمك ليرحب بك ميرو؟", visitorName || "");
+      if (name && name.trim()) {
+        visitorName = name.trim();
+        document.getElementById("visitorGreeting").textContent = `مرحباً بك يا ${visitorName}`;
+      }
     }
 
-    function setupZodiacUI() {
-      const container = document.getElementById("zodiacContainer");
-      container.innerHTML = ZODIAC_LIST.map(z => `
-        <div class="z-card" onclick="fetchZodiacReading('${z.name}', '${z.icon}')">
-          <span class="z-element">${z.element}</span>
-          <span class="z-symbol">${z.icon}</span>
-          <div class="z-title">${z.name}</div>
-          <div class="z-dates">${z.dates}</div>
+    function buildZodiacs() {
+      document.getElementById("zodiacGrid").innerHTML = ZODIACS.map(z => `
+        <div class="z-item" onclick="readZodiac('${z.name}', '${z.icon}')">
+          <span>${z.icon}</span>
+          <strong>${z.name}</strong>
+          <small>${z.dates}</small>
         </div>
       `).join("");
-
-      const optionsHtml = ZODIAC_LIST.map(z => `<option value="${z.name}">${z.icon} ${z.name}</option>`).join("");
-      document.getElementById("zodiacOne").innerHTML = optionsHtml;
-      document.getElementById("zodiacTwo").innerHTML = optionsHtml;
-      document.getElementById("zodiacTwo").selectedIndex = 2;
     }
 
-    function openTab(panelId, btn, emoji, speech) {
-      document.querySelectorAll(".tab-panel").forEach(p => p.classList.remove("active"));
-      document.querySelectorAll(".nav-item").forEach(b => b.classList.remove("active"));
-      document.getElementById(panelId).classList.add("active");
-      btn.classList.add("active");
-      document.getElementById("oracleResult").style.display = "none";
-      updateMiroMood(emoji, speech);
+    function switchSection(id, btn = null) {
+      document.querySelectorAll(".tab-view").forEach(v => v.classList.remove("active"));
+      document.getElementById(id).classList.add("active");
+      if (btn) {
+        document.querySelectorAll(".top-link").forEach(l => l.classList.remove("active"));
+        btn.classList.add("active");
+      }
+      document.getElementById("readingOutput").style.display = "none";
+      document.getElementById(id).scrollIntoView({ behavior: "smooth", block: "nearest" });
     }
 
-    async function askMiroAI(userPrompt, imagePart = null) {
-      const loader = document.getElementById("mysticLoader");
-      const resultBox = document.getElementById("oracleResult");
+    async function callGemini(prompt, imgObj = null) {
+      const loader = document.getElementById("mainLoader");
+      const out = document.getElementById("readingOutput");
       loader.style.display = "block";
-      resultBox.style.display = "none";
-      updateMiroMood("🔮", "لحظات... جاي أستشير النجوم إلَك!");
+      out.style.display = "none";
 
       try {
-        const parts = [{ text: MIRO_PERSONA + "\n\nالمطلوب:\n" + userPrompt }];
-        if (imagePart) {
-          parts.push({ inlineData: { mimeType: imagePart.mimeType, data: imagePart.data } });
+        const parts = [{ text: `${SYSTEM_PROMPT}\n${visitorName ? "اسم الزائر: " + visitorName : ""}\n\n${prompt}` }];
+        if (imgObj) {
+          parts.push({ inlineData: { mimeType: imgObj.mime, data: imgObj.data } });
         }
-
-        const response = await fetch(GEMINI_URL, {
+        const res = await fetch(GEMINI_URL, {
           method: "POST",
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({ contents: [{ parts }] })
         });
-
-        const data = await response.json();
-        if (!response.ok) {
-          throw new Error(data.error?.message || "تعذر الاتصال بالخادم حالياً");
-        }
-
-        const text = data.candidates?.[0]?.content?.parts?.[0]?.text;
-        if (!text) throw new Error("لم يصل رد واضح، جرّب مرة ثانية.");
-        return text;
+        const data = await res.json();
+        if (!res.ok) throw new Error(data.error?.message || "تعذر الاتصال بالخادم");
+        return data.candidates?.[0]?.content?.parts?.[0]?.text || "لم تصل رسالة واضحة.";
       } finally {
         loader.style.display = "none";
       }
     }
 
-    function displayOracle(title, content, moodEmoji = "✨", speech = "هاي بشارتك وصلت، إن شاء الله خير!") {
-      document.getElementById("oracleHeading").textContent = title;
-      document.getElementById("oracleBody").textContent = content;
-      const randomLuck = Math.floor(Math.random() * 14) + 84; // 84% - 97%
-      document.getElementById("luckScoreBadge").textContent = `مؤشر الطاقة والحظ: ${randomLuck}% 🌟`;
-      const box = document.getElementById("oracleResult");
+    function showReading(title, text) {
+      document.getElementById("readingTitle").textContent = title;
+      document.getElementById("readingText").textContent = text;
+      const box = document.getElementById("readingOutput");
       box.style.display = "block";
-      updateMiroMood(moodEmoji, speech);
       box.scrollIntoView({ behavior: "smooth", block: "nearest" });
     }
 
-    async function fetchZodiacReading(zodiacName, icon) {
+    async function readZodiac(name, icon) {
       try {
-        const today = new Date().toLocaleDateString("ar-IQ", { weekday: "long", year: "numeric", month: "long", day: "numeric" });
-        const reply = await askMiroAI(`قدم توقعات شاملة ومبهجة ليوم (${today}) لمواليد ${zodiacName} تشمل: الحالة المزاجية، الرزق والعمل، العاطفة، نصيحة ميرو الذهبية، ورقم ولون الحظ اليوم.`);
-        displayOracle(`${icon} توقعات ميرو لمواليد ${zodiacName}`, reply, icon, `قراءة خاصة لمواليد ${zodiacName} ✨`);
-      } catch (e) {
-        displayOracle("⚠️ تنبيه من ميرو", "صار خلل بسيط: " + e.message, "😅", "صار خلل بسيط، جرّب مرة ثانية!");
-      }
+        const text = await callGemini(`قدم توقعات اليوم لمواليد ${name} مقسمة إلى: التوقعات العامة، الجانب المهني والمالي، الجانب العاطفي، وماذا ينتظرك اليوم.`);
+        showReading(`${icon} برجك اليوم • ${name}`, text);
+      } catch (e) { showReading("⚠️ تنبيه", e.message); }
     }
 
-    async function flipAndReadTarot(cardEl, cardTitle, icon) {
-      document.querySelectorAll(".tarot-3d").forEach(c => c.classList.remove("flipped"));
-      cardEl.classList.add("flipped");
+    async function drawTarotCard(el, title, icon) {
+      document.querySelectorAll(".t-card").forEach(c => c.classList.remove("flipped"));
+      el.classList.add("flipped");
+      const q = document.getElementById("tarotQuestion").value.trim();
       try {
-        const intent = document.getElementById("tarotIntent").value.trim();
-        const prompt = intent
-          ? `المستخدم سحب "${cardTitle}" وسؤاله هو: "${intent}". فسّر له دلالة هذه البطاقة وبشّره برسالة إيجابية وخطوة عملية.`
-          : `المستخدم سحب "${cardTitle}" دون سؤال محدد. أعطه رسالة التاروت العميقة له اليوم وبشارة قريبة.`;
-        const reply = await askMiroAI(prompt);
-        displayOracle(`${icon} كشف ${cardTitle}`, reply, "🃏", "البطاقة انقلبت وكشفت رسالتك!");
-      } catch (e) {
-        displayOracle("⚠️ تنبيه من ميرو", "صار خلل بسيط: " + e.message, "😅", "صار خلل بسيط!");
-      }
+        const text = await callGemini(`المستخدم سحب "${title}" ${q ? "وسؤاله هو: " + q : ""}. اكشف له رسالة البطاقة بأسلوب ميرو الساحر.`);
+        showReading(`${icon} كشف التاروت • ${title}`, text);
+      } catch (e) { showReading("⚠️ تنبيه", e.message); }
     }
 
-    function handleCupUpload(event) {
+    function previewImage(event, previewId, key) {
       const file = event.target.files[0];
       if (!file) return;
       const reader = new FileReader();
-      reader.onload = function (e) {
-        const preview = document.getElementById("cupImagePreview");
-        preview.src = e.target.result;
-        preview.style.display = "block";
-        uploadedCupMime = file.type || "image/jpeg";
-        uploadedCupBase64 = e.target.result.split(",")[1];
-        updateMiroMood("🧐", "عاشت إيدك! الصورة واضحة، اضغط اقرأ فنجاني");
+      reader.onload = e => {
+        const img = document.getElementById(previewId);
+        img.src = e.target.result;
+        img.style.display = "block";
+        uploadedImages[key] = { mime: file.type || "image/jpeg", data: e.target.result.split(",")[1] };
       };
       reader.readAsDataURL(file);
     }
 
-    async function analyzeCoffeeCup() {
-      if (!uploadedCupBase64) {
-        alert("اختار صورة الفنجان أولاً يا طيب!");
+    async function analyzeImageReading(type) {
+      const img = uploadedImages[type];
+      if (!img) {
+        alert(type === "palm" ? "ارفع صورة كفك أولاً!" : "ارفع صورة فنجانك أولاً!");
         return;
       }
       try {
-        const topic = document.getElementById("coffeeTopic").value.trim();
-        const prompt = topic
-          ? `تأمل صورة فنجان القهوة المرفقة وفسّر الرموز والخطوط الظاهرة فيها بأسلوب ميرو العراقي المرح والمتفائل، مع التركيز على: ${topic}.`
-          : `تأمل صورة فنجان القهوة المرفقة وفسّر الرموز والبشائر الظاهرة فيها بأسلوب ميرو العراقي المرح والمتفائل.`;
-        const reply = await askMiroAI(prompt, { mimeType: uploadedCupMime, data: uploadedCupBase64 });
-        displayOracle("☕ قراءة ميرو لفنجانك", reply, "☕", "فنجانك مليان رموز حلوة وبشائر!");
-      } catch (e) {
-        displayOracle("⚠️ تنبيه من ميرو", "صار خلل بسيط: " + e.message, "😅", "صار خلل بسيط!");
-      }
+        const note = type === "coffee" ? document.getElementById("coffeeNote").value.trim() : "";
+        const prompt = type === "palm"
+          ? "تأمل خطوط راحة اليد في الصورة المرفقة وقدم قراءة تحليلية إيجابية لشخصية صاحبها وطاقته القادمة."
+          : `تأمل رموز فنجان القهوة في الصورة المرفقة وفسّرها بأسلوب ميرو ${note ? "مع التركيز على: " + note : ""}.`;
+        const text = await callGemini(prompt, img);
+        showReading(type === "palm" ? "✋ قراءة الكف من ميرو" : "☕ قراءة الفنجان من ميرو", text);
+      } catch (e) { showReading("⚠️ تنبيه", e.message); }
     }
 
-    async function checkCompatibility() {
-      const n1 = document.getElementById("nameOne").value.trim() || "الطرف الأول";
-      const n2 = document.getElementById("nameTwo").value.trim() || "الطرف الثاني";
-      const z1 = document.getElementById("zodiacOne").value;
-      const z2 = document.getElementById("zodiacTwo").value;
+    async function askMirror(question) {
       try {
-        const reply = await askMiroAI(`احسب وحلل التوافق العاطفي والفكري بين "${n1}" (${z1}) و"${n2}" (${z2})، واذكر نسبة التوافق المئوية، نقاط القوة بينهما، ونصيحة ميرو لإنجاح العلاقة.`);
-        displayOracle(`💞 توافق ${n1} و ${n2}`, reply, "💖", "شوفوا نسبة الانسجام بينكم!");
-      } catch (e) {
-        displayOracle("⚠️ تنبيه من ميرو", "صار خلل بسيط: " + e.message, "😅", "صار خلل بسيط!");
-      }
+        const text = await callGemini(`في قسم "مرآة ميرو"، أجب بعمق وروحانية عن: ${question}`);
+        showReading("🪞 انعكاس مرآة ميرو", text);
+      } catch (e) { showReading("⚠️ تنبيه", e.message); }
     }
 
-    async function generateLuckRecipe() {
-      const name = document.getElementById("seekerName").value.trim();
-      const goal = document.getElementById("luckGoal").value;
+    async function analyzeLove() {
+      const n1 = document.getElementById("loveName1").value.trim() || "الطرف الأول";
+      const n2 = document.getElementById("loveName2").value.trim() || "الطرف الثاني";
+      const type = document.getElementById("loveType").value;
       try {
-        const reply = await askMiroAI(`أعطِ وصفة حظ عملية وإيجابية ${name ? "للغالي/ة " + name : "للزائر"} لتحقيق "${goal}" اليوم، تتضمن 3 خطوات واقعية بسيطة، وتوكيداً إيجابياً يردده اليوم.`);
-        displayOracle("🍀 مفتاح الحظ من ميرو", reply, "🍀", "طبّق هاي الخطوات وشوف التيسير!");
+        const text = await callGemini(`قدم "${type}" بين ${n1} و ${n2} بأسلوب دافئ ومتفائل مع نصيحة لزيادة الانسجام.`);
+        showReading(`💞 ${type} • ${n1} و ${n2}`, text);
+      } catch (e) { showReading("⚠️ تنبيه", e.message); }
+    }
+
+    async function sendChat() {
+      const input = document.getElementById("chatInput");
+      const text = input.value.trim();
+      if (!text) return;
+      input.value = "";
+
+      const box = document.getElementById("chatMessages");
+      const userDiv = document.createElement("div");
+      userDiv.className = "msg msg-user";
+      userDiv.textContent = text;
+      box.appendChild(userDiv);
+
+      const typingDiv = document.createElement("div");
+      typingDiv.className = "msg msg-miro";
+      typingDiv.textContent = "ميرو يقرأ طاقتك ويكتب الآن ... ✨";
+      box.appendChild(typingDiv);
+      box.scrollTop = box.scrollHeight;
+
+      try {
+        const res = await fetch(GEMINI_URL, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            contents: [{ parts: [{ text: `${SYSTEM_PROMPT}\n${visitorName ? "اسم المستخدم: " + visitorName : ""}\nرسالة المستخدم في المحادثة:\n${text}\n\nأجب بأسلوب محادثة قصيرة دافئة وساحرة (بحدود 70 كلمة).` }] }]
+          })
+        });
+        const data = await res.json();
+        typingDiv.textContent = data.candidates?.[0]?.content?.parts?.[0]?.text || "رسالتك وصلت لقلبي، تفاءل بالخير القادم 🌙";
       } catch (e) {
-        displayOracle("⚠️ تنبيه من ميرو", "صار خلل بسيط: " + e.message, "😅", "صار خلل بسيط!");
+        typingDiv.textContent = "حدث انقطاع بسيط، أعد إرسال سؤالك يا غالي.";
       }
+      box.scrollTop = box.scrollHeight;
     }
 
     function copyReading() {
-      const title = document.getElementById("oracleHeading").textContent;
-      const body = document.getElementById("oracleBody").textContent;
-      navigator.clipboard.writeText(`${title}\n\n${body}\n\n✨ من قصر ميرو الفلكي 2026`);
-      alert("تم نسخ القراءة بنجاح!");
+      const t = document.getElementById("readingTitle").textContent;
+      const b = document.getElementById("readingText").textContent;
+      navigator.clipboard.writeText(`${t}\n\n${b}\n\n🌙 عالم ميرو`);
+      alert("تم نسخ القراءة!");
     }
 
-    function shareOnWhatsApp() {
-      const title = document.getElementById("oracleHeading").textContent;
-      const body = document.getElementById("oracleBody").textContent;
-      const msg = encodeURIComponent(`${title}\n\n${body}\n\nاكتشف حظك الآن في قصر ميرو:\nhttps://omaralkaissi85-png.github.io/miro/`);
-      window.open(`https://wa.me/?text=${msg}`, "_blank");
+    function shareWA() {
+      const t = document.getElementById("readingTitle").textContent;
+      const b = document.getElementById("readingText").textContent;
+      window.open(`https://wa.me/?text=${encodeURIComponent(t + "\n\n" + b + "\n\nhttps://omaralkaissi85-png.github.io/miro/")}`, "_blank");
     }
 
-    // توليد وتحميل بطاقة صورة جاهزة للستوري
-    function downloadStoryCard() {
-      const canvas = document.getElementById("storyCanvas");
-      const ctx = canvas.getContext("2d");
-      const title = document.getElementById("oracleHeading").textContent;
-      const body = document.getElementById("oracleBody").textContent;
-      const luck = document.getElementById("luckScoreBadge").textContent;
-
-      // خلفية متدرجة فاخرة
-      const grad = ctx.createLinearGradient(0, 0, 1080, 1920);
-      grad.addColorStop(0, "#090d1e");
-      grad.addColorStop(0.5, "#171f42");
-      grad.addColorStop(1, "#060812");
-      ctx.fillStyle = grad;
-      ctx.fillRect(0, 0, 1080, 1920);
-
-      // إطار ذهبي
-      ctx.strokeStyle = "#f5c249";
-      ctx.lineWidth = 8;
-      ctx.strokeRect(55, 55, 970, 1810);
-
-      // العنوان العلوي
-      ctx.fillStyle = "#ffe082";
-      ctx.font = "bold 54px Cairo, sans-serif";
-      ctx.textAlign = "center";
-      ctx.fillText("✨ قصر ميرو الفلكي 2026 ✨", 540, 170);
-
-      ctx.fillStyle = "#f5c249";
-      ctx.font = "bold 46px Cairo, sans-serif";
-      ctx.fillText(title, 540, 270);
-
-      ctx.fillStyle = "#38bdf8";
-      ctx.font = "bold 36px Cairo, sans-serif";
-      ctx.fillText(luck, 540, 350);
-
-      // تقسيم النص إلى أسطر داخل البطاقة
-      ctx.fillStyle = "#f8fafc";
-      ctx.font = "34px Cairo, sans-serif";
-      ctx.textAlign = "right";
-      const words = body.replace(/\n/g, " \n ").split(" ");
-      let line = "";
-      let y = 460;
-      const maxWidth = 880;
-      const lineHeight = 56;
-
-      for (let i = 0; i < words.length; i++) {
-        if (words[i] === "\n") {
-          ctx.fillText(line, 970, y);
-          line = "";
-          y += lineHeight;
-          continue;
-        }
-        const testLine = line + words[i] + " ";
-        if (ctx.measureText(testLine).width > maxWidth && i > 0) {
-          ctx.fillText(line, 970, y);
-          line = words[i] + " ";
-          y += lineHeight;
-          if (y > 1680) {
-            ctx.fillText("...", 970, y);
-            break;
-          }
-        } else {
-          line = testLine;
-        }
-      }
-      if (y <= 1680) ctx.fillText(line, 970, y);
-
-      // توقيع أسفل الصورة
-      ctx.fillStyle = "#f5c249";
-      ctx.font = "bold 32px Cairo, sans-serif";
-      ctx.textAlign = "center";
-      ctx.fillText("omaralkaissi85-png.github.io/miro", 540, 1800);
-
-      const link = document.createElement("a");
-      link.download = "miro-reading-2026.png";
-      link.href = canvas.toDataURL("image/png");
-      link.click();
-    }
-
-    initStarfield();
-    setupZodiacUI();
+    initCosmicDust();
+    buildZodiacs();
   </script>
 </body>
 </html>
